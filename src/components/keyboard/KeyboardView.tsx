@@ -3,7 +3,8 @@ import { codeLabel } from '../../core/games'
 import { KEY_BY_CODE, KEYBOARD_LAYOUT } from '../../core/keys'
 import { useEditor } from '../../store/editor'
 import { useLive } from '../../store/live'
-import { useConflicts, useProfile, useUsage } from '../../store/selectors'
+import { useConflicts, useProfile, useSelectedCombos, useUsage } from '../../store/selectors'
+import { inputHighlight } from '../../core/highlight'
 import { focusKey, parseFocus } from './focus'
 import { KeyCap } from './KeyCap'
 import { MousePanel } from './MousePanel'
@@ -29,6 +30,8 @@ export function KeyboardView() {
   const toggle = (id: string) => setFocusInput(focus === id ? null : id)
   const f = parseFocus(focus)
   const detail: UsageEntry[] = f ? ((f.device === 'keyboard' ? kbUsage : mouseUsage).get(f.code) ?? []) : []
+  const selectedCombos = useSelectedCombos('keyboard')
+  const highlight = inputHighlight(kbUsage, f?.device === 'keyboard' ? f.code : null, f ? [] : selectedCombos)
   const detailConflicts = f?.device === 'mouse' ? mouseConflicts : kbConflicts
 
   return (
@@ -53,6 +56,8 @@ export function KeyboardView() {
                         disabled={code === undefined}
                         pressed={code !== undefined && held.has(code)}
                         focused={!!fid && focus === fid}
+                        lit={!!highlight && code !== undefined && highlight.codes.has(code)}
+                        dim={!!highlight && (code === undefined || !highlight.codes.has(code))}
                         conflict={entries.some((e) => kbConflicts.has(e.index))}
                         onClick={() => fid && toggle(fid)}
                       />

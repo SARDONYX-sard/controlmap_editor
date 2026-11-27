@@ -95,5 +95,22 @@
     "loadedDefaults": "Loaded {{game}} defaults",
     "loadFailed": "Failed to load defaults ({{error}})",
     "saved": "Saved {{file}} → {{path}}"
+  },
+  "flags": {
+    "help": "Groups this event belongs to. Scripts and the engine disable whole groups at once (e.g. Game.DisablePlayerControls during dialogue or cutscenes). An event without flags is never disabled this way. Keep vanilla values unless you know why.",
+    "b0": "Movement — disabled together with walking/strafing (DisablePlayerControls abMovement).",
+    "b1": "Looking — camera / look controls (abLooking).",
+    "b2": "Activate — interacting with objects and NPCs (abActivate).",
+    "b3": "Menu — opening and navigating menus (abMenu).",
+    "b4": "Console — console-related events.",
+    "b5": "POV Switch — first/third person toggle and camera zoom (abCamSwitch).",
+    "b6": "Fighting — attacking, readying weapons, shouts and spells (abFighting).",
+    "b7": "Sneaking — sneak toggle (abSneaking).",
+    "b8": "Main Four — the main menus (Tween Menu, Favorites, quick menus).",
+    "b9": "Wheel Zoom — camera zoom with the mouse wheel.",
+    "b10": "Jumping — jump.",
+    "b11Skyrim": "VATS — name inherited from Fallout. Set on almost every Main Gameplay event in Skyrim; its exact effect there is unclear.",
+    "b11Fallout": "VATS — events disabled while V.A.T.S. is restricted.",
+    "unknown": "Unknown flag bit. Preserved as-is."
   }
 }

@@ -1,6 +1,6 @@
 import type { UsageEntry } from '../../core/analysis'
 import { codeLabel, type GameProfile } from '../../core/games'
-import type { PadButtonDef } from '../../core/gamepad'
+import { PAD_BY_CODE, type PadButtonDef } from '../../core/gamepad'
 import { useT } from '../../i18n'
 import './ButtonCard.css'
 
@@ -11,6 +11,12 @@ interface Props {
   conflicts: Map<number, string[]>
   pressed: boolean
   focused: boolean
+  /** Part of the current highlight (focus / chord partner / selected event). */
+  lit: boolean
+  /** Something else is highlighted: fade this card. */
+  dim: boolean
+  /** When something is highlighted, tells whether an entry belongs to it. */
+  isRelated: ((e: UsageEntry) => boolean) | null
   selectedIndex: number | null
   profile: GameProfile
   cardRef(el: HTMLElement | null): void
@@ -22,7 +28,9 @@ const MAX = 4
 
 export function ButtonCard(p: Props) {
   const t = useT()
-  const shown = p.focused ? p.entries : p.entries.slice(0, MAX)
+  // Related entries first so a highlighted chord is never hidden behind "+N more".
+  const ordered = p.isRelated ? [...p.entries].sort((x, y) => Number(p.isRelated!(y)) - Number(p.isRelated!(x))) : p.entries
+  const shown = p.focused ? ordered : ordered.slice(0, MAX)
   const hidden = p.entries.length - shown.length
   const cls = [
     'bcard',
@@ -31,6 +39,8 @@ export function ButtonCard(p: Props) {
     p.entries.length ? 'bound' : 'unbound',
     p.pressed && 'pressed',
     p.focused && 'focused',
+    p.lit && 'lit',
+    p.dim && 'dim',
   ]
     .filter(Boolean)
     .join(' ')
@@ -49,6 +59,7 @@ export function ButtonCard(p: Props) {
           {shown.map((e, i) => {
             const mods = e.combo.filter((c) => c !== p.def.code)
             const conflict = p.conflicts.has(e.index)
+            const related = !p.isRelated || p.isRelated(e)
             return (
               <li
                 key={`${e.index}-${i}`}
@@ -57,6 +68,8 @@ export function ButtonCard(p: Props) {
                   conflict && 'conflict',
                   e.alias && 'alias',
                   p.selectedIndex === e.index && 'selected',
+                  mods.length > 0 && 'chorded',
+                  !related && 'faded',
                 ]
                   .filter(Boolean)
                   .join(' ')}
@@ -68,7 +81,13 @@ export function ButtonCard(p: Props) {
               >
                 <span className="name">{e.name}</span>
                 {mods.length > 0 && (
-                  <span className="mods">+{mods.map((m) => codeLabel(p.profile, 'gamepad', m)).join('+')}</span>
+                  <span className="mods">
+                    {mods.map((m) => (
+                      <span key={m} className="mod-chip">
+                        {PAD_BY_CODE.get(m)?.glyph ?? codeLabel(p.profile, 'gamepad', m)}
+                      </span>
+                    ))}
+                  </span>
                 )}
               </li>
             )

@@ -5,8 +5,13 @@ import { DEVICES, type Device } from '../../core/types'
 import { useEditor } from '../../store/editor'
 import { useConflicts, useProfile } from '../../store/selectors'
 import { ValueEditor } from './ValueEditor'
-import { useT } from '../../i18n'
+import { useT, type I18nKey } from '../../i18n'
 import './Inspector.css'
+
+const FLAG_HELP: I18nKey[] = [
+  'flags.b0', 'flags.b1', 'flags.b2', 'flags.b3', 'flags.b4', 'flags.b5',
+  'flags.b6', 'flags.b7', 'flags.b8', 'flags.b9', 'flags.b10',
+]
 
 /** Editor for the selected user event. */
 export function Inspector() {
@@ -39,6 +44,10 @@ export function Inspector() {
   }
 
   const order: Device[] = view === 'gamepad' ? ['gamepad', 'keyboard', 'mouse'] : DEVICES.slice()
+  const flagHelp = (bit: number) =>
+    bit === 11
+      ? t(profile.family === 'skyrim' ? 'flags.b11Skyrim' : 'flags.b11Fallout')
+      : t(FLAG_HELP[bit] ?? 'flags.unknown')
   const flagBits = Math.max(profile.flagNames.length, binding.flags ? Math.floor(Math.log2(binding.flags)) + 1 : 0)
 
   return (
@@ -67,11 +76,12 @@ export function Inspector() {
         <div className="flags">
           <div className="vedit-head">
             <span className="vedit-title">{t('inspector.flags')}</span>
+            <span className="help-dot" title={t('flags.help')}>?</span>
             <code className="flag-hex">{binding.flags === null ? t('inspector.flagsNone') : `0x${binding.flags.toString(16)}`}</code>
           </div>
           <div className="flag-grid">
             {Array.from({ length: flagBits }, (_, bit) => (
-              <label key={bit} className={`flag ${hasBit(binding.flags, bit) ? 'on' : ''}`}>
+              <label key={bit} className={`flag ${hasBit(binding.flags, bit) ? 'on' : ''}`} title={flagHelp(bit)}>
                 <input type="checkbox" checked={hasBit(binding.flags, bit)} onChange={() => editFlags(ref, toggleBit(binding.flags, bit))} />
                 <span>{profile.flagNames[bit] ?? t('inspector.bit', { bit })}</span>
               </label>

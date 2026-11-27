@@ -7,17 +7,22 @@ interface Props {
   disabled: boolean
   pressed: boolean
   focused: boolean
+  /** In the current highlight (focused key, chord partner or selected event). */
+  lit: boolean
+  dim: boolean
   conflict: boolean
   onClick(): void
 }
 
-export function KeyCap({ width, label, entries, disabled, pressed, focused, conflict, onClick }: Props) {
+export function KeyCap({ width, label, entries, disabled, pressed, focused, lit, dim, conflict, onClick }: Props) {
   const cls = [
     'key',
     entries.length ? 'bound' : '',
     entries.length > 2 ? 'hot' : '',
     pressed && 'pressed',
     focused && 'focused',
+    lit && !focused && 'lit',
+    dim && 'dim',
     conflict && 'conflict',
     disabled && 'disabled',
   ]

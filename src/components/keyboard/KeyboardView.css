@@ -91,6 +91,13 @@
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+.key.lit {
+  outline: 2px solid var(--warn);
+  outline-offset: 1px;
+}
+.key.dim {
+  opacity: 0.3;
+}
 .key.pressed {
   background: var(--accent);
   color: #fff;

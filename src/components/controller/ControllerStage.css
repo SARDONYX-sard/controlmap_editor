@@ -42,6 +42,43 @@
 .link.pressed circle {
   r: 6px;
 }
+.link path,
+.link circle {
+  transition: opacity 0.2s, stroke 0.15s, stroke-width 0.15s;
+}
+.link.dim path {
+  opacity: 0.1;
+  stroke: var(--text-3);
+  filter: none;
+}
+.link.dim circle {
+  opacity: 0.15;
+}
+.link.lit path {
+  opacity: 1;
+  stroke: var(--accent);
+  stroke-dasharray: none;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 4px var(--accent));
+}
+.link.lit circle {
+  fill: var(--accent);
+  r: 5.5px;
+}
+.chord {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+  filter: drop-shadow(0 0 5px var(--warn));
+  animation: chord-flow 0.9s linear infinite;
+}
+@keyframes chord-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
 
 .col {
   position: absolute;
@@ -50,12 +87,18 @@
   width: clamp(150px, 22%, 230px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* `safe` keeps the first cards reachable when the column overflows. */
+  justify-content: safe center;
   gap: 6px;
   padding: 12px;
   overflow-y: auto;
-  scrollbar-width: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
   pointer-events: none;
+}
+.col:hover {
+  scrollbar-color: var(--fill-2) transparent;
 }
 .col > * {
   pointer-events: auto;

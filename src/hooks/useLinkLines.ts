@@ -43,8 +43,14 @@ export function useLinkLines(stage: RefObject<HTMLElement | null>, refs: LinkRef
           const a = refs.anchors.current[id]
           if (!card || !path || !a) continue
           const r = card.getBoundingClientRect()
+          // Hide links of cards scrolled out of their column.
+          const col = card.parentElement?.getBoundingClientRect()
+          const cy = r.top + r.height / 2
+          const hidden = !!col && (cy < col.top || cy > col.bottom)
+          path.style.visibility = hidden ? 'hidden' : ''
+          if (dot) dot.style.visibility = hidden ? 'hidden' : ''
           const x0 = (side === 'left' ? r.right : r.left) - box.left
-          const y0 = r.top + r.height / 2 - box.top
+          const y0 = cy - box.top
           const dx = Math.max(40, Math.abs(a.x - x0) * 0.5) * (side === 'left' ? 1 : -1)
           path.setAttribute('d', `M${x0},${y0} C${x0 + dx},${y0} ${a.x - dx * 0.6},${a.y} ${a.x},${a.y}`)
           if (dot) {
@@ -52,6 +58,21 @@ export function useLinkLines(stage: RefObject<HTMLElement | null>, refs: LinkRef
             dot.setAttribute('cy', String(a.y))
           }
         }
+        // Chord links (`path.chord[data-a][data-b]`): arc between two buttons pressed together.
+        el.querySelectorAll<SVGPathElement>('path.chord').forEach((p) => {
+          const a = refs.anchors.current[p.dataset.a ?? '']
+          const b = refs.anchors.current[p.dataset.b ?? '']
+          if (!a || !b) return
+          const mx = (a.x + b.x) / 2
+          const my = (a.y + b.y) / 2
+          const len = Math.hypot(b.x - a.x, b.y - a.y) || 1
+          // Bow the arc away from the controller centre line so overlapping chords stay readable.
+          const bow = Math.min(60, len * 0.35)
+          const nx = -(b.y - a.y) / len
+          const ny = (b.x - a.x) / len
+          const sign = ny > 0 ? -1 : 1
+          p.setAttribute('d', `M${a.x},${a.y} Q${mx + nx * bow * sign},${my + ny * bow * sign} ${b.x},${b.y}`)
+        })
       }
       raf = requestAnimationFrame(tick)
     }

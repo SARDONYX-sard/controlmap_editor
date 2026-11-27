@@ -2,13 +2,15 @@ import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import type { UsageEntry } from '../../core/analysis'
 import { CONTROLLER_BUTTONS } from '../../core/controllerLayout'
-import { PAD_BY_ID } from '../../core/gamepad'
+import { PAD_BY_CODE, PAD_BY_ID } from '../../core/gamepad'
+import { inputHighlight } from '../../core/highlight'
 import { useDarkMode } from '../../hooks/useDarkMode'
 import { useLinkLines, useLinkRefs, type LinkRefs } from '../../hooks/useLinkLines'
 import { useEditor } from '../../store/editor'
 import { useLive } from '../../store/live'
-import { useConflicts, useProfile, useUsage } from '../../store/selectors'
+import { useConflicts, useProfile, useSelectedCombos, useUsage } from '../../store/selectors'
 import { ButtonCard } from './ButtonCard'
 import { GamepadModel } from './GamepadModel'
 import { useT } from '../../i18n'
@@ -71,6 +73,30 @@ export function ControllerStage() {
     },
     [objs],
   )
+  const selectedCombos = useSelectedCombos('gamepad')
+  const highlight = useMemo(
+    () => inputHighlight(usage, focus ? (PAD_BY_ID.get(focus)?.code ?? null) : null, selectedCombos),
+    [usage, focus, selectedCombos],
+  )
+  const lit = useMemo(
+    () => new Set([...(highlight?.codes ?? [])].flatMap((c) => PAD_BY_CODE.get(c)?.id ?? [])),
+    [highlight],
+  )
+  /** Consecutive button pairs of every chord, e.g. RB+Y -> [rb, y]. */
+  const chordPairs = useMemo(() => {
+    const pairs = new Map<string, [string, string]>()
+    for (const chord of highlight?.chords ?? []) {
+      const ids = chord.flatMap((c) => PAD_BY_CODE.get(c)?.id ?? [])
+      for (let i = 1; i < ids.length; i++) pairs.set([ids[i - 1], ids[i]].sort().join('|'), [ids[i - 1], ids[i]])
+    }
+    return [...pairs.values()]
+  }, [highlight])
+  const focusCode = focus ? (PAD_BY_ID.get(focus)?.code ?? null) : null
+  const isRelated = !highlight
+    ? null
+    : focusCode !== null
+      ? (e: UsageEntry) => e.combo.includes(focusCode)
+      : (e: UsageEntry) => selected?.context === context && e.index === selected.index
   const toggleFocus = (id: string) => setFocusInput(id && focus !== id ? id : null)
 
   const column = (side: 'left' | 'right') =>
@@ -85,6 +111,9 @@ export function ControllerStage() {
           conflicts={conflicts}
           pressed={pressed.has(def.code)}
           focused={focus === b.id}
+          lit={!!highlight && lit.has(b.id)}
+          dim={!!highlight && !lit.has(b.id)}
+          isRelated={isRelated}
           selectedIndex={selected?.context === context ? selected.index : null}
           profile={profile}
           cardRef={(el) => {
@@ -117,7 +146,7 @@ export function ControllerStage() {
         </Environment>
         <GamepadModel
           pressed={pressed}
-          focus={focus}
+          lit={lit}
           bound={bound}
           dark={dark}
           onSelect={toggleFocus}
@@ -139,7 +168,13 @@ export function ControllerStage() {
       <svg className="links" aria-hidden>
         {CONTROLLER_BUTTONS.map((b) => {
           const code = PAD_BY_ID.get(b.id)!.code
-          const cls = ['link', bound.has(b.id) ? 'bound' : 'unbound', pressed.has(code) && 'pressed', focus === b.id && 'focused']
+          const cls = [
+            'link',
+            bound.has(b.id) ? 'bound' : 'unbound',
+            pressed.has(code) && 'pressed',
+            focus === b.id && 'focused',
+            highlight && (lit.has(b.id) ? 'lit' : 'dim'),
+          ]
             .filter(Boolean)
             .join(' ')
           return (
@@ -149,6 +184,9 @@ export function ControllerStage() {
             </g>
           )
         })}
+        {chordPairs.map(([a, b]) => (
+          <path key={`${a}|${b}`} className="chord" data-a={a} data-b={b} />
+        ))}
       </svg>
 
       <div className="col left">{column('left')}</div>

@@ -95,5 +95,22 @@
     "loadedDefaults": "{{game}} のデフォルトを読み込みました",
     "loadFailed": "デフォルトの読み込みに失敗しました ({{error}})",
     "saved": "{{file}} を保存しました → {{path}}"
+  },
+  "flags": {
+    "help": "このイベントが属するグループ。スクリプトやゲーム本体はグループ単位で操作をまとめて無効化する (例: 会話中やカットシーン中の Game.DisablePlayerControls)。フラグのないイベントはこの方法では無効化されない。理由がなければバニラ値のままにしてください。",
+    "b0": "Movement — 移動と一緒に無効化される (DisablePlayerControls の abMovement)。",
+    "b1": "Looking — 視点・カメラ操作 (abLooking)。",
+    "b2": "Activate — オブジェクトや NPC を調べる (abActivate)。",
+    "b3": "Menu — メニューを開く・操作する (abMenu)。",
+    "b4": "Console — コンソール関連のイベント。",
+    "b5": "POV Switch — 一人称/三人称の切替とカメラズーム (abCamSwitch)。",
+    "b6": "Fighting — 攻撃・抜刀・シャウト・魔法 (abFighting)。",
+    "b7": "Sneaking — スニーク切替 (abSneaking)。",
+    "b8": "Main Four — 主要メニュー (Tween Menu・お気に入り・クイックメニュー)。",
+    "b9": "Wheel Zoom — マウスホイールでのカメラズーム。",
+    "b10": "Jumping — ジャンプ。",
+    "b11Skyrim": "VATS — Fallout 由来の名前。Skyrim ではほぼすべての Main Gameplay イベントに付いているが、実際の効果ははっきりしない。",
+    "b11Fallout": "VATS — V.A.T.S. が制限されている間に無効化されるイベント。",
+    "unknown": "不明なフラグビット。そのまま保持される。"
   }
 }

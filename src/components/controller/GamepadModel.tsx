@@ -7,7 +7,8 @@ import { PAD_BY_ID } from '../../core/gamepad'
 
 export interface ModelProps {
   pressed: Set<number>
-  focus: string | null
+  /** Highlighted button ids (focused input, its chord partners, or the selected event's inputs). */
+  lit: Set<string>
   /** Button ids that have at least one binding in the current context. */
   bound: Set<string>
   onSelect(id: string): void
@@ -176,7 +177,7 @@ export function GamepadModel(props: ModelProps) {
         const stickPair = b.id === 'ls' ? 'l3' : b.id === 'rs' ? 'r3' : null
         const state = {
           pressed: isOn(b.id) || (stickPair ? isOn(stickPair) : false),
-          focus: props.focus === b.id || (stickPair !== null && props.focus === stickPair),
+          focus: props.lit.has(b.id) || (stickPair !== null && props.lit.has(stickPair)),
           bound: props.bound.has(b.id) || (stickPair !== null && props.bound.has(stickPair)),
         }
         return (
