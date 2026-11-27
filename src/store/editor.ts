@@ -4,6 +4,9 @@ import type { BindingRef, BindingValue, Combo, ControlMapDoc, Device, GameId, Re
 
 export type ViewMode = 'gamepad' | 'kbm'
 
+/** Modal panels. */
+export type Panel = 'issues' | 'export' | 'share' | 'inputlog' | 'sheet' | null
+
 export interface RecordSession {
   ref: BindingRef
   /** `keyboard` sessions also accept mouse input (whichever comes first wins). */
@@ -23,9 +26,18 @@ interface EditorState {
   past: ControlMapDoc[]
   future: ControlMapDoc[]
   toast: { text: string; kind: 'info' | 'error' } | null
+  /** Vanilla control map of the current game (for diffs / revert), if available. */
+  base: ControlMapDoc | null
+  /** Text of the file as opened, for the export preview. */
+  original: string | null
+  panel: Panel
 
   setGame(game: GameId): void
-  load(doc: ControlMapDoc, game?: GameId): void
+  load(doc: ControlMapDoc, game?: GameId, original?: string): void
+  setBase(base: ControlMapDoc | null): void
+  setPanel(panel: Panel): void
+  /** Applies an arbitrary document transform as one undoable step. */
+  apply(fn: (doc: ControlMapDoc) => ControlMapDoc): void
   close(): void
   setContext(i: number): void
   select(ref: BindingRef | null): void
@@ -63,10 +75,28 @@ export const useEditor = create<EditorState>((set, get) => {
     past: [],
     future: [],
     toast: null,
+    base: null,
+    original: null,
+    panel: null,
 
     setGame: (game) => set({ game }),
-    load: (doc, game) =>
-      set((s) => ({ doc, game: game ?? s.game, context: 0, selected: null, focusInput: null, past: [], future: [] })),
+    load: (doc, game, original) =>
+      set((s) => ({
+        doc,
+        game: game ?? s.game,
+        original: original ?? null,
+        context: 0,
+        selected: null,
+        focusInput: null,
+        past: [],
+        future: [],
+      })),
+    setBase: (base) => set({ base }),
+    setPanel: (panel) => set({ panel }),
+    apply: (fn) => {
+      const doc = get().doc
+      if (doc) commit(fn(doc))
+    },
     close: () => set({ doc: null, selected: null, past: [], future: [] }),
     setContext: (context) => set({ context, selected: null, focusInput: null }),
     select: (selected) => set(selected ? { selected, context: selected.context } : { selected }),

@@ -14,6 +14,9 @@
     opacity: 0;
   }
 }
+.rec-sheet.glass {
+  background: var(--sheet-bg);
+}
 .rec-sheet {
   width: min(480px, calc(100vw - 32px));
   border-radius: 18px;

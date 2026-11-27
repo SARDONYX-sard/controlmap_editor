@@ -3,7 +3,7 @@ import type { ThreeEvent } from '@react-three/fiber'
 import { useMemo, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { BODY_OUTLINE, CONTROLLER_BUTTONS, FRONT_Z, type ControllerButton } from '../../core/controllerLayout'
-import { PAD_BY_ID } from '../../core/gamepad'
+import { PAD_BY_ID, type PadButtonDef } from '../../core/gamepad'
 
 export interface ModelProps {
   pressed: Set<number>
@@ -14,6 +14,8 @@ export interface ModelProps {
   onSelect(id: string): void
   registerAnchor(id: string, obj: THREE.Object3D | null): void
   dark: boolean
+  /** Styled button definitions (labels / colors of the chosen controller family). */
+  buttons: Map<string, PadButtonDef>
 }
 
 const ACCENT = new THREE.Color('#0a84ff')
@@ -89,7 +91,7 @@ function Part({ id, color, state, onSelect, children, metalness = 0.1 }: PartPro
 }
 
 function ButtonVisual({ b, props, state }: { b: ControllerButton; props: ModelProps; state: PartProps['state'] }) {
-  const def = PAD_BY_ID.get(b.id)!
+  const def = props.buttons.get(b.id)!
   const dark = props.dark
   const plastic = dark ? '#2b2d33' : '#3a3c42'
   switch (b.shape) {

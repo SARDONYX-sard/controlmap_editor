@@ -1,5 +1,7 @@
 import { useMemo } from 'react'
-import { getBinding, hasBit, toggleBit } from '../../core/edit'
+import { baseBinding, diffBinding, revertTo } from '../../core/diff'
+import { getBinding, hasBit, swapValues, toggleBit, updateBinding } from '../../core/edit'
+import { valueLabel } from '../../core/value'
 import { printControlMap } from '../../core/print'
 import { DEVICES, type Device } from '../../core/types'
 import { useEditor } from '../../store/editor'
@@ -18,7 +20,8 @@ export function Inspector() {
   const doc = useEditor((s) => s.doc)
   const ref = useEditor((s) => s.selected)
   const view = useEditor((s) => s.view)
-  const { editValue, editRemap, editFlags, startRecord } = useEditor.getState()
+  const base = useEditor((s) => s.base)
+  const { editValue, editRemap, editFlags, startRecord, apply } = useEditor.getState()
   const profile = useProfile()
   const t = useT()
   const conflicts: Record<Device, Map<number, string[]>> = {
@@ -43,6 +46,11 @@ export function Inspector() {
     )
   }
 
+  const vanilla = baseBinding(base, ref.context, binding.name)
+  const diff = base ? diffBinding(binding, vanilla) : null
+  const swapTargets = doc.contexts[ref.context].bindings
+    .map((b, index) => ({ index, name: b.name }))
+    .filter((o) => o.index !== ref.index)
   const order: Device[] = view === 'gamepad' ? ['gamepad', 'keyboard', 'mouse'] : DEVICES.slice()
   const flagHelp = (bit: number) =>
     bit === 11
@@ -55,6 +63,12 @@ export function Inspector() {
       <header className="panel-head">
         <span className="panel-title">{binding.name}</span>
         <span className="muted">{doc.contexts[ref.context].name}</span>
+        {diff?.status === 'added' && <span className="diff-tag added">{t('diff.added')}</span>}
+        {diff?.status === 'changed' && vanilla && (
+          <button className="diff-tag changed" onClick={() => apply((d) => updateBinding(d, ref, (b) => revertTo(b, vanilla)))}>
+            ↺ {t('diff.revert')}
+          </button>
+        )}
       </header>
 
       <div className="inspector-body">
@@ -70,12 +84,19 @@ export function Inspector() {
             onChange={(v) => editValue(ref, d, v)}
             onRemap={(on) => editRemap(ref, d, on)}
             onRecord={(mode) => startRecord({ ref, device: d === 'gamepad' ? 'gamepad' : 'keyboard', mode })}
+            modified={!!diff?.devices.includes(d)}
+            vanilla={vanilla ? valueLabel(profile, d, vanilla.values[d]) : undefined}
+            swapTargets={swapTargets}
+            onSwap={(index) => apply((doc) => swapValues(doc, ref, { context: ref.context, index }, d))}
           />
         ))}
 
         <div className="flags">
           <div className="vedit-head">
-            <span className="vedit-title">{t('inspector.flags')}</span>
+            <span className="vedit-title">
+              {diff?.flags && <span className="mod-dot" title={t('diff.changed')} />}
+              {t('inspector.flags')}
+            </span>
             <span className="help-dot" title={t('flags.help')}>?</span>
             <code className="flag-hex">{binding.flags === null ? t('inspector.flagsNone') : `0x${binding.flags.toString(16)}`}</code>
           </div>

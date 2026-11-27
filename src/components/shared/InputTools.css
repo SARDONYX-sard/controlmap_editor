@@ -1,0 +1,36 @@
+.input-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.it-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.it-row.wrap {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.it-label {
+  margin-right: 4px;
+}
+.it-swap {
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--control);
+  font-size: 12px;
+  padding: 0 6px;
+  max-width: 220px;
+}
+.it-swap option {
+  background: Canvas;
+  color: CanvasText;
+}
+.it-papyrus {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-2);
+}

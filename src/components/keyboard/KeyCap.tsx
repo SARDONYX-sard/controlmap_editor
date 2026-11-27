@@ -1,4 +1,5 @@
 import type { UsageEntry } from '../../core/analysis'
+import { dropTarget } from '../../hooks/dragAssign'
 
 interface Props {
   width: number
@@ -12,9 +13,11 @@ interface Props {
   dim: boolean
   conflict: boolean
   onClick(): void
+  /** Keyboard code for drag & drop assignment. */
+  code?: number
 }
 
-export function KeyCap({ width, label, entries, disabled, pressed, focused, lit, dim, conflict, onClick }: Props) {
+export function KeyCap({ width, label, entries, disabled, pressed, focused, lit, dim, conflict, onClick, code }: Props) {
   const cls = [
     'key',
     entries.length ? 'bound' : '',
@@ -33,6 +36,7 @@ export function KeyCap({ width, label, entries, disabled, pressed, focused, lit,
       className={cls}
       style={{ flexGrow: width, flexBasis: 0 }}
       onClick={onClick}
+      {...(code !== undefined ? dropTarget('keyboard', code) : {})}
       disabled={disabled}
       title={entries.map((e) => e.name).join('\n') || undefined}
     >

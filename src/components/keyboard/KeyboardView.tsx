@@ -1,11 +1,13 @@
 import type { UsageEntry } from '../../core/analysis'
 import { codeLabel } from '../../core/games'
-import { KEY_BY_CODE, KEYBOARD_LAYOUT } from '../../core/keys'
+import { JIS_LABELS, KEY_BY_CODE, KEYBOARD_LAYOUT, KEYBOARD_LAYOUT_JIS } from '../../core/keys'
+import { useSettings } from '../../store/settings'
 import { useEditor } from '../../store/editor'
 import { useLive } from '../../store/live'
 import { useConflicts, useProfile, useSelectedCombos, useUsage } from '../../store/selectors'
 import { inputHighlight } from '../../core/highlight'
 import { focusKey, parseFocus } from './focus'
+import { InputTools } from '../shared/InputTools'
 import { KeyCap } from './KeyCap'
 import { MousePanel } from './MousePanel'
 import { useT } from '../../i18n'
@@ -16,6 +18,8 @@ const shortLabel = (block: string, label: string) => (block === 'numpad' && labe
 
 export function KeyboardView() {
   const profile = useProfile()
+  const jis = useSettings((s) => s.kbLayout) === 'jis'
+  const layout = jis ? KEYBOARD_LAYOUT_JIS : KEYBOARD_LAYOUT
   const t = useT()
   const kbUsage = useUsage('keyboard')
   const mouseUsage = useUsage('mouse')
@@ -38,7 +42,7 @@ export function KeyboardView() {
     <div className="kbview">
       <div className="kb-row">
         <div className="keyboard glass">
-          {KEYBOARD_LAYOUT.map((block) => (
+          {layout.map((block) => (
             <div key={block.id} className={`kb-block ${block.id}`}>
               {block.rows.map((row, ri) => (
                 <div key={ri} className="kb-line">
@@ -51,7 +55,7 @@ export function KeyboardView() {
                       <KeyCap
                         key={id}
                         width={w}
-                        label={shortLabel(block.id, KEY_BY_CODE.get(id)?.label ?? id)}
+                        label={shortLabel(block.id, (jis && JIS_LABELS[id]) || (KEY_BY_CODE.get(id)?.label ?? id))}
                         entries={entries}
                         disabled={code === undefined}
                         pressed={code !== undefined && held.has(code)}
@@ -60,6 +64,7 @@ export function KeyboardView() {
                         dim={!!highlight && (code === undefined || !highlight.codes.has(code))}
                         conflict={entries.some((e) => kbConflicts.has(e.index))}
                         onClick={() => fid && toggle(fid)}
+                        code={code}
                       />
                     )
                   })}
@@ -104,6 +109,7 @@ export function KeyboardView() {
                 </button>
               ))}
             </div>
+            <InputTools device={f.device} code={f.code} onSwapped={(other) => setFocusInput(focusKey(f.device, other))} />
           </>
         ) : (
           <span className="muted">{t('keyboard.hint')}</span>

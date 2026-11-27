@@ -4,7 +4,9 @@ import type { Device } from '../../core/types'
 import { valueLabel } from '../../core/value'
 import { useEditor } from '../../store/editor'
 import { useLive } from '../../store/live'
-import { useConflicts, useCurrentContext, useProfile } from '../../store/selectors'
+import { refKey } from '../../core/diff'
+import { dragSource } from '../../hooks/dragAssign'
+import { useConflicts, useCurrentContext, useDiff, useProfile } from '../../store/selectors'
 import { Icon } from '../ui/controls'
 import { useT } from '../../i18n'
 import './ActionList.css'
@@ -23,6 +25,8 @@ export function ActionList() {
   const padConflicts = useConflicts('gamepad')
   const kbConflicts = useConflicts('keyboard')
   const [q, setQ] = useState('')
+  const [changedOnly, setChangedOnly] = useState(false)
+  const diff = useDiff()
   const t = useT()
 
   const devices: Device[] = view === 'gamepad' ? ['gamepad'] : ['keyboard', 'mouse']
@@ -45,22 +49,34 @@ export function ActionList() {
       <div className="search compact">
         <Icon name="search" size={13} />
         <input placeholder={t('actions.filter')} value={q} onChange={(e) => setQ(e.target.value)} />
+        {diff && (
+          <label className="changed-toggle" title={t('diff.changedOnly')}>
+            <input type="checkbox" checked={changedOnly} onChange={(e) => setChangedOnly(e.target.checked)} />
+            {t('diff.changedOnly')}
+          </label>
+        )}
       </div>
-      <ul className="action-list">
+      {diff?.removed.get(context) && (
+        <div className="removed-note">{t('diff.removed', { names: diff.removed.get(context)!.join(', ') })}</div>
+      )}
+      <ul className="action-list" title={t('dnd.hint')}>
         {ctx.bindings.map((b, index) => {
           if (needle && !b.name.toLowerCase().includes(needle)) return null
+          const d = diff?.changed.get(refKey(context, index))
+          if (changedOnly && !d) return null
           const isSel = selected?.context === context && selected.index === index
           const cls = ['action', isSel && 'selected', active.has(index) && 'live', conflicts.has(index) && 'conflict']
             .filter(Boolean)
             .join(' ')
           return (
-            <li key={b.id} className={cls} onClick={() => select({ context, index })}>
+            <li key={b.id} className={cls} onClick={() => select({ context, index })} {...dragSource({ context, index })}>
               <span className="action-name">
                 {conflicts.has(index) && (
                   <span className="warn" title={t('actions.sameInput', { names: conflicts.get(index)!.join(', ') })}>
                     <Icon name="warn" size={12} />
                   </span>
                 )}
+                {d && <span className={`diff-dot ${d.status}`} title={t(d.status === 'added' ? 'diff.added' : 'diff.changed')} />}
                 {b.name}
               </span>
               <span className="action-binds">

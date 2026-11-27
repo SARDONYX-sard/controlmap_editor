@@ -3,7 +3,7 @@ import { activeBindings } from '../../core/analysis'
 import { GAMES } from '../../core/games'
 import { useEditor } from '../../store/editor'
 import { useLive } from '../../store/live'
-import { useConflicts } from '../../store/selectors'
+import { useConflicts, useIssues } from '../../store/selectors'
 import { useT } from '../../i18n'
 import './StatusBar.css'
 
@@ -16,6 +16,8 @@ export function StatusBar() {
   const pad = useLive((s) => s.pad)
   const keys = useLive((s) => s.keys)
   const t = useT()
+  const issues = useIssues()
+  const errors = issues.filter((i) => i.severity === 'error').length
   const conflicts = useConflicts(view === 'gamepad' ? 'gamepad' : 'keyboard')
 
   const live = useMemo(() => {
@@ -34,6 +36,11 @@ export function StatusBar() {
       <span className="muted">{GAMES[game].installPath}</span>
       <span className="grow" />
       {conflicts.size > 0 && <span className="warn-text">{t('status.conflicts', { count: conflicts.size })}</span>}
+      {doc && issues.length > 0 && (
+        <button className={`issues-btn ${errors ? 'error' : ''}`} onClick={() => useEditor.getState().setPanel('issues')}>
+          {t('issues.summary', { errors, warnings: issues.length - errors })}
+        </button>
+      )}
       {live.length > 0 && <span className="live-pill">▶ {live.join(', ')}</span>}
     </footer>
   )

@@ -119,3 +119,14 @@
   pointer-events: none;
   white-space: nowrap;
 }
+
+.focus-bar {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(52%, 520px);
+  padding: 8px 12px;
+  border-radius: 12px;
+  z-index: 2;
+}

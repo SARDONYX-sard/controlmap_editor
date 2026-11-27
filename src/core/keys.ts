@@ -151,3 +151,36 @@ export const KEYBOARD_LAYOUT: KeyboardBlock[] = [
     ],
   },
 ]
+
+/** Keycap legends that differ on a Japanese (JIS) keyboard; the physical key codes are the same. */
+export const JIS_LABELS: Record<string, string> = {
+  Backquote: '半/全',
+  Equal: '^',
+  BracketLeft: '@',
+  BracketRight: '[',
+  Quote: ':',
+  Backslash: ']',
+  IntlYen: '¥',
+  IntlRo: '\\',
+  NonConvert: '無変換',
+  Convert: '変換',
+  KanaMode: 'かな',
+}
+
+const usMain = KEYBOARD_LAYOUT[0].rows
+
+/** JIS main block: extra ¥ / \ / 無変換 / 変換 / かな keys, ISO-like Enter. */
+export const KEYBOARD_LAYOUT_JIS: KeyboardBlock[] = [
+  {
+    id: 'main',
+    rows: [
+      usMain[0],
+      [...row(['Backquote', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal', 'IntlYen']), ['Backspace', 1]],
+      [['Tab', 1.5], ...row('QWERTYUIOP'.split('').map((c) => `Key${c}`)), ...row(['BracketLeft', 'BracketRight']), [null, 1.5]],
+      [['CapsLock', 1.75], ...row('ASDFGHJKL'.split('').map((c) => `Key${c}`)), ...row(['Semicolon', 'Quote', 'Backslash']), ['Enter', 1.25]],
+      [['ShiftLeft', 2.25], ...row('ZXCVBNM'.split('').map((c) => `Key${c}`)), ...row(['Comma', 'Period', 'Slash', 'IntlRo']), ['ShiftRight', 1.75]],
+      [['ControlLeft', 1.25], ['MetaLeft', 1.25], ['AltLeft', 1.25], ['NonConvert', 1.25], ['Space', 3.75], ['Convert', 1.25], ['KanaMode', 1.25], ['AltRight', 1.25], ['ContextMenu', 1], ['ControlRight', 1.5]],
+    ],
+  },
+  ...KEYBOARD_LAYOUT.slice(1),
+]

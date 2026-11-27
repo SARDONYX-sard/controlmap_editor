@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { findConflicts } from '../../core/analysis'
 import { useEditor } from '../../store/editor'
+import { useDiff } from '../../store/selectors'
 import { Icon } from '../ui/controls'
 import { useT } from '../../i18n'
 import './ContextSidebar.css'
@@ -12,6 +13,7 @@ export function ContextSidebar() {
   const setContext = useEditor((s) => s.setContext)
   const [q, setQ] = useState('')
   const t = useT()
+  const diff = useDiff()
 
   const items = useMemo(() => {
     if (!doc) return []
@@ -46,6 +48,11 @@ export function ContextSidebar() {
               <span className="ctx-sub">{c.bindings.slice(0, 3).map((b) => b.name).join(' · ')}</span>
             </span>
             <span className="ctx-meta">
+              {diff?.perContext.get(i) && (
+                <span className="ctx-changed" title={t('diff.changed')}>
+                  {diff.perContext.get(i)}
+                </span>
+              )}
               {conflicts > 0 && (
                 <span className="ctx-warn" title={t('sidebar.conflicts', { count: conflicts })}>
                   <Icon name="warn" size={12} />

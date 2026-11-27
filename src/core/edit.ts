@@ -38,3 +38,38 @@ export function applyRecorded(
 
 export const getBinding = (doc: ControlMapDoc | null, ref: BindingRef | null): Binding | null =>
   (doc && ref && doc.contexts[ref.context]?.bindings[ref.index]) || null
+
+/** Exchanges one device's bindings between two events. */
+export function swapValues(doc: ControlMapDoc, a: BindingRef, b: BindingRef, device: Device): ControlMapDoc {
+  const va = getBinding(doc, a)?.values[device]
+  const vb = getBinding(doc, b)?.values[device]
+  if (!va || !vb) return doc
+  return setValue(setValue(doc, a, device, vb), b, device, va)
+}
+
+/**
+ * Exchanges two physical inputs (e.g. A <-> B) in every event of a context.
+ * Aliases are left alone: they follow their targets automatically.
+ */
+export function swapInputs(doc: ControlMapDoc, context: number, device: Device, x: number, y: number): ControlMapDoc {
+  const swap = (code: number) => (code === x ? y : code === y ? x : code)
+  return {
+    ...doc,
+    contexts: doc.contexts.map((c, ci) =>
+      ci !== context
+        ? c
+        : {
+            ...c,
+            bindings: c.bindings.map((b) => ({
+              ...b,
+              values: {
+                ...b.values,
+                [device]: b.values[device].map((combo) =>
+                  combo.map((a) => (a.kind === 'code' ? { kind: 'code' as const, code: swap(a.code) } : a)),
+                ),
+              },
+            })),
+          },
+    ),
+  }
+}

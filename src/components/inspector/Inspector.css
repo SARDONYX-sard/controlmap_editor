@@ -151,3 +151,41 @@
 .flags .vedit-title {
   margin-right: 0;
 }
+
+.vedit.modified {
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+}
+.mod-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.vedit-vanilla {
+  font-size: 11px;
+  color: var(--text-2);
+  font-family: var(--mono);
+}
+.diff-tag {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.diff-tag.added {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.diff-tag.changed {
+  background: color-mix(in srgb, var(--warn) 18%, transparent);
+  color: var(--warn);
+  cursor: pointer;
+}
+.diff-tag.changed:hover {
+  border-color: var(--warn);
+}

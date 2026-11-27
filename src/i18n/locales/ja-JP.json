@@ -112,5 +112,98 @@
     "b11Skyrim": "VATS — Fallout 由来の名前。Skyrim ではほぼすべての Main Gameplay イベントに付いているが、実際の効果ははっきりしない。",
     "b11Fallout": "VATS — V.A.T.S. が制限されている間に無効化されるイベント。",
     "unknown": "不明なフラグビット。そのまま保持される。"
+  },
+  "diff": {
+    "changed": "バニラから変更あり",
+    "added": "バニラに存在しない",
+    "changedOnly": "変更のみ",
+    "revert": "バニラに戻す",
+    "vanilla": "バニラ: {{value}}",
+    "removed": "ここにないバニラのイベント: {{names}}",
+    "noBase": "このゲームのバニラ基準がありません"
+  },
+  "issues": {
+    "title": "問題",
+    "none": "問題は見つかりませんでした。",
+    "summary": "エラー {{errors}} · 警告 {{warnings}}",
+    "goto": "移動",
+    "unbind": "割り当て解除",
+    "aliasMissing": "エイリアス先 “{{alias}}” が存在しません",
+    "aliasContext": "エイリアスが存在しないコンテキスト {{context}} を指しています",
+    "duplicateName": "このコンテキストでイベント名 “{{name}}” が重複しています",
+    "emptyName": "名前のないイベント",
+    "unknownCode": "不明な入力コード {{code}}",
+    "conflict": "{{names}} と同じ入力"
+  },
+  "export": {
+    "title": "{{file}} を書き出し",
+    "installTo": "配置先: {{path}}",
+    "against": "比較対象: {{what}}",
+    "openedFile": "開いたファイル",
+    "vanilla": "バニラ設定",
+    "noChanges": "変更はありません。",
+    "lines": "+{{added}} / −{{removed}} 行",
+    "hasErrors": "エラーがあります。これらのイベントはゲームに無視または誤読される可能性があります。",
+    "download": "ダウンロード",
+    "cancel": "キャンセル"
+  },
+  "tools": {
+    "swapWith": "入れ替え…",
+    "swapInput": "{{input}} を入れ替え…",
+    "swapped": "{{a}} ⇄ {{b}} を入れ替えました",
+    "usedIn": "他のコンテキストでの使用",
+    "unusedElsewhere": "他のコンテキストでは未使用",
+    "papyrus": "Papyrus キーコード: {{code}}",
+    "papyrusLine": "Papyrus (SKSE / F4SE) キーコード"
+  },
+  "settings": {
+    "title": "設定",
+    "padStyle": "ボタン表記",
+    "pad_xbox": "Xbox",
+    "pad_playstation": "PlayStation",
+    "pad_switch": "Switch",
+    "kbLayout": "キーボード配列",
+    "kb_us": "US",
+    "kb_jis": "JIS"
+  },
+  "share": {
+    "button": "共有",
+    "title": "共有とプリセット",
+    "changes": "変更されたイベント: {{count}}",
+    "explain": "バニラとの差分だけを共有するので、他のバージョンや別のファイルの上にも適用できます。",
+    "copyLink": "共有リンクをコピー",
+    "copied": "{{count}} 件の変更を含むリンクをコピーしました",
+    "downloadPatch": "パッチをダウンロード",
+    "applyFile": "パッチファイルを適用…",
+    "presets": "プリセット (このブラウザに保存)",
+    "presetName": "プリセット名",
+    "savePreset": "現在の変更を保存",
+    "noPresets": "プリセットはまだありません。",
+    "apply": "適用",
+    "applied": "{{applied}} 件の変更を適用しました",
+    "appliedMissing": "{{applied}} 件を適用、{{missing}} 件は見つかりませんでした ({{names}})",
+    "noBase": "{{game}} のバニラファイルがないためパッチを適用できません",
+    "badLink": "共有リンクが壊れているか古い形式です"
+  },
+  "log": {
+    "button": "入力テスト",
+    "title": "入力テスト",
+    "hint": "ボタンやキーを押すと、現在のコンテキストで発生するイベントと一緒に記録されます。",
+    "clear": "クリア",
+    "none": "(イベントなし)"
+  },
+  "sheet": {
+    "button": "チートシート",
+    "title": "チートシート",
+    "event": "イベント",
+    "current": "このコンテキスト",
+    "all": "全コンテキスト",
+    "hideEmpty": "未割り当てを隠す",
+    "print": "印刷",
+    "png": "PNG をダウンロード"
+  },
+  "dnd": {
+    "assigned": "{{input}} を {{name}} に割り当てました",
+    "hint": "イベントをボタンやキーにドラッグして割り当て (Shift: 別の割り当てとして追加)"
   }
 }

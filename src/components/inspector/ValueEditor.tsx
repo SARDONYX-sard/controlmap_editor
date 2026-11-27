@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { codeOptions, type GameProfile } from '../../core/games'
 import { parseNumber } from '../../core/parse'
 import type { Atom, BindingValue, Device } from '../../core/types'
+import { papyrusKeycode } from '../../core/papyrus'
 import { addCombo, atomLabel, removeAtom } from '../../core/value'
 import { Button, Icon, Switch } from '../ui/controls'
 import { useT } from '../../i18n'
@@ -17,6 +18,13 @@ interface Props {
   onChange(v: BindingValue): void
   onRemap(on: boolean): void
   onRecord(mode: 'replace' | 'append'): void
+  /** Differs from vanilla. */
+  modified?: boolean
+  /** Human-readable vanilla value, shown when modified. */
+  vanilla?: string
+  /** Other events of the context, for "swap with". */
+  swapTargets: { index: number; name: string }[]
+  onSwap(index: number): void
 }
 
 export function ValueEditor(p: Props) {
@@ -35,9 +43,12 @@ export function ValueEditor(p: Props) {
   }
 
   return (
-    <div className="vedit">
+    <div className={`vedit ${p.modified ? 'modified' : ''}`}>
       <div className="vedit-head">
-        <span className="vedit-title">{t(`value.${p.device}`)}</span>
+        <span className="vedit-title">
+          {p.modified && <span className="mod-dot" title={t('diff.changed')} />}
+          {t(`value.${p.device}`)}
+        </span>
         {p.conflictWith && p.conflictWith.length > 0 && (
           <span className="vedit-conflict" title={p.conflictWith.join(', ')}>
             <Icon name="warn" size={12} />{' '}
@@ -53,7 +64,15 @@ export function ValueEditor(p: Props) {
           <span key={ci} className="combo">
             {ci > 0 && <span className="or">{t('value.or')}</span>}
             {combo.map((a, ai) => (
-              <span key={ai} className={`chip ${a.kind}`}>
+              <span
+                key={ai}
+                className={`chip ${a.kind}`}
+                title={
+                  a.kind === 'code' && papyrusKeycode(p.device, a.code) !== null
+                    ? t('tools.papyrus', { code: papyrusKeycode(p.device, a.code)! })
+                    : undefined
+                }
+              >
                 {ai > 0 && <span className="plus">+</span>}
                 {atomLabel(p.profile, p.device, a)}
                 <button className="chip-x" title={t('value.remove')} onClick={() => p.onChange(removeAtom(p.value, ci, ai))}>
@@ -64,6 +83,8 @@ export function ValueEditor(p: Props) {
           </span>
         ))}
       </div>
+
+      {p.modified && p.vanilla !== undefined && <div className="vedit-vanilla">{t('diff.vanilla', { value: p.vanilla })}</div>}
 
       <div className="vedit-actions">
         <Button variant="danger" className="sm" onClick={() => p.onRecord('replace')} icon={<Icon name="record" size={12} />}>
@@ -91,6 +112,16 @@ export function ValueEditor(p: Props) {
             </optgroup>
           )}
         </select>
+        {p.swapTargets.length > 0 && (
+          <select className="add-select" value="" onChange={(e) => e.target.value && p.onSwap(Number(e.target.value))}>
+            <option value="">{t('tools.swapWith')}</option>
+            {p.swapTargets.map((o) => (
+              <option key={o.index} value={o.index}>
+                {o.name}
+              </option>
+            ))}
+          </select>
+        )}
         <label className="chord-toggle" title={t('value.chordTitle')}>
           <input type="checkbox" checked={chord} onChange={(e) => setChord(e.target.checked)} /> {t('value.chord')}
         </label>

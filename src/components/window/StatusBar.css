@@ -38,3 +38,17 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.issues-btn {
+  border: 0;
+  background: color-mix(in srgb, var(--warn) 18%, transparent);
+  color: var(--warn);
+  border-radius: 99px;
+  padding: 1px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.issues-btn.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}

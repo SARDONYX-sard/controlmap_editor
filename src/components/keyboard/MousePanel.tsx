@@ -1,5 +1,6 @@
 import type { Usage } from '../../core/analysis'
 import { codeOptions, type GameProfile } from '../../core/games'
+import { dropTarget } from '../../hooks/dragAssign'
 import { focusKey } from './focus'
 
 interface Props {
@@ -18,6 +19,7 @@ export function MousePanel({ profile, usage, focus, onFocus }: Props) {
       <button
         className={['mzone', cls, n && 'bound', focus === id && 'focused'].filter(Boolean).join(' ')}
         onClick={() => onFocus(id)}
+        {...dropTarget('mouse', code)}
         title={usage.get(code)?.map((e) => e.name).join('\n')}
       >
         <span>{text}</span>
@@ -44,6 +46,7 @@ export function MousePanel({ profile, usage, focus, onFocus }: Props) {
               key={o.code}
               className={['pill', 'small', n && 'bound', focus === id && 'selected'].filter(Boolean).join(' ')}
               onClick={() => onFocus(id)}
+              {...dropTarget('mouse', o.code)}
             >
               {o.label}
               {n > 0 && <span className="mods"> {n}</span>}

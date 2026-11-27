@@ -1,6 +1,7 @@
 import type { UsageEntry } from '../../core/analysis'
 import { codeLabel, type GameProfile } from '../../core/games'
-import { PAD_BY_CODE, type PadButtonDef } from '../../core/gamepad'
+import type { PadButtonDef } from '../../core/gamepad'
+import { dropTarget } from '../../hooks/dragAssign'
 import { useT } from '../../i18n'
 import './ButtonCard.css'
 
@@ -17,6 +18,8 @@ interface Props {
   dim: boolean
   /** When something is highlighted, tells whether an entry belongs to it. */
   isRelated: ((e: UsageEntry) => boolean) | null
+  /** Short glyph for a chord partner in the user's controller style. */
+  glyphOf(code: number): string | undefined
   selectedIndex: number | null
   profile: GameProfile
   cardRef(el: HTMLElement | null): void
@@ -46,7 +49,7 @@ export function ButtonCard(p: Props) {
     .join(' ')
 
   return (
-    <div ref={p.cardRef} className={cls} onClick={p.onFocus}>
+    <div ref={p.cardRef} className={cls} onClick={p.onFocus} {...dropTarget('gamepad', p.def.code)}>
       <div className="bcard-head">
         <span className="glyph" style={p.def.color ? { background: p.def.color, color: '#fff' } : undefined}>
           {p.def.glyph}
@@ -84,7 +87,7 @@ export function ButtonCard(p: Props) {
                   <span className="mods">
                     {mods.map((m) => (
                       <span key={m} className="mod-chip">
-                        {PAD_BY_CODE.get(m)?.glyph ?? codeLabel(p.profile, 'gamepad', m)}
+                        {p.glyphOf(m) ?? codeLabel(p.profile, 'gamepad', m)}
                       </span>
                     ))}
                   </span>

@@ -1,0 +1,42 @@
+.settings {
+  position: relative;
+}
+.settings-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 0;
+  background: var(--fill-2);
+  cursor: pointer;
+  font-size: 15px;
+}
+.settings-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 300px;
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+.settings-row select {
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--control);
+  font-size: 12px;
+}
+.settings-row select option {
+  background: Canvas;
+  color: CanvasText;
+}

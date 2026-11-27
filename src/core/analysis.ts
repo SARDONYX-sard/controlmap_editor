@@ -67,3 +67,14 @@ export function activeBindings(doc: ControlMapDoc, contextIndex: number, device:
   })
   return out
 }
+
+export interface GlobalUsage extends UsageEntry {
+  context: number
+}
+
+/** Every event, in any context, that uses `code` on `device` (reverse lookup). */
+export function findInputEverywhere(doc: ControlMapDoc, device: Device, code: number): GlobalUsage[] {
+  return doc.contexts.flatMap((_, context) =>
+    (buildUsage(doc, context, device).get(code) ?? []).map((e) => ({ ...e, context })),
+  )
+}

@@ -2,17 +2,16 @@ import { GAMES, GAME_IDS } from '../../core/games'
 import type { GameId } from '../../core/types'
 import { useEditor } from '../../store/editor'
 import { Button, Icon, Segmented } from '../ui/controls'
-import { LanguageSelect } from './LanguageSelect'
+import { SettingsMenu } from './SettingsMenu'
 import { useT } from '../../i18n'
 import './TitleBar.css'
 
 interface Props {
   onOpen(): void
   onDefaults(game: GameId): void
-  onExport(): void
 }
 
-export function TitleBar({ onOpen, onDefaults, onExport }: Props) {
+export function TitleBar({ onOpen, onDefaults }: Props) {
   const game = useEditor((s) => s.game)
   const doc = useEditor((s) => s.doc)
   const canUndo = useEditor((s) => s.past.length > 0)
@@ -40,7 +39,7 @@ export function TitleBar({ onOpen, onDefaults, onExport }: Props) {
         options={GAME_IDS.map((id) => ({ value: id, label: GAMES[id].short, title: GAMES[id].label }))}
       />
 
-      <LanguageSelect />
+      <SettingsMenu />
 
       <div className="toolbar">
         <Button variant="ghost" title={t('titlebar.undo')} disabled={!canUndo} onClick={undo} icon={<Icon name="undo" />} />
@@ -52,11 +51,14 @@ export function TitleBar({ onOpen, onDefaults, onExport }: Props) {
         <Button title={t('titlebar.openTitle')} onClick={onOpen} icon={<Icon name="open" />}>
           {t('titlebar.open')}
         </Button>
+        <Button disabled={!doc} onClick={() => useEditor.getState().setPanel('share')} icon={<Icon name="plus" />}>
+          {t('share.button')}
+        </Button>
         <Button
           variant="primary"
           disabled={!doc}
           title={t('titlebar.exportTitle', { file: GAMES[game].exportName })}
-          onClick={onExport}
+          onClick={() => useEditor.getState().setPanel('export')}
           icon={<Icon name="save" />}
         >
           {t('titlebar.export')}

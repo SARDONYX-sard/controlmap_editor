@@ -51,3 +51,16 @@
   background: var(--fill-2);
 }
 .ctx.active .ctx-count { background: rgba(255, 255, 255, 0.25); }
+
+.ctx-changed {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--warn) 25%, transparent);
+  color: var(--warn);
+}
+.ctx.active .ctx-changed {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}

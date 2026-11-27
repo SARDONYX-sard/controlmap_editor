@@ -7,6 +7,16 @@ A visual editor for Skyrim (LE / SE / AE) `controlmap.txt` and Fallout 4 (F4SE) 
 - Live input highlight and conflict warnings (same input used twice in one context)
 - Header comments, context names and unknown columns are preserved on export
 - Undo / redo, autosave to localStorage, drag & drop to open
+- **Vanilla diff**: changed events are marked per context / event / device, with a "changed only" filter and one-click revert
+- **Problems panel**: broken aliases, duplicate names, unknown codes and conflicts across all contexts, with quick fixes
+- **Export preview**: line diff against the opened file before downloading
+- **Swap**: exchange two events' bindings, or two physical inputs (e.g. A ⇄ B) within a context
+- **Reverse lookup**: where else an input is used; SKSE / F4SE Papyrus keycodes on hover
+- **Drag & drop assignment**: drag an event onto a button card, key or mouse button (Shift adds an alternative)
+- **Patches, share links and presets**: export only the differences from vanilla as JSON, share them as a URL (`#p=…`), or save named presets in the browser and apply them to any file
+- **Input test**: a live log of presses and the events they trigger
+- **Cheat sheet**: printable / PNG table of the current or all contexts
+- Xbox / PlayStation / Switch button labels and US / JIS keyboard layouts
 
 ## Supported games
 
@@ -30,7 +40,9 @@ Aliases are supported in both the Skyrim form `!0,Name` and the F4SE short form 
 
 Game data is © Bethesda Softworks.
 
-URL parameters: `?load=le|se|ae|fo4|fo4ng` opens a default, `&view=gamepad|kbm` selects the initial view.
+URL parameters: `?load=le|se|ae|fo4|fo4ng` opens a default, `&view=gamepad|kbm` selects the initial view, and `#p=…` (from *Share*) applies a patch on top of vanilla.
+
+Patch files (`*.patch.json`) can be opened or dropped like control maps.
 
 ## Translations
 
@@ -61,7 +73,10 @@ src/
     games.ts / keys.ts / gamepad.ts   per-game profiles and code tables
     analysis.ts                   usage, conflicts, live matching
     capture.ts                    chord state machine for Record
-    edit.ts / value.ts            immutable update helpers
+    edit.ts / value.ts            immutable update helpers (incl. swap)
+    diff.ts / validate.ts         vanilla diff, line diff, problems
+    patch.ts / share.ts           portable patches and #p= share links
+    papyrus.ts / padStyles.ts     Papyrus keycodes, controller label styles
   store/       zustand stores (editor: document + history, live: input state)
   i18n/        typed translations (locales/*.json)
   hooks/       side effects (gamepad polling, recording, file IO, persistence, link lines)

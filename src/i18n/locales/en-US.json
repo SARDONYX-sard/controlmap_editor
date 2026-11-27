@@ -112,5 +112,98 @@
     "b11Skyrim": "VATS — name inherited from Fallout. Set on almost every Main Gameplay event in Skyrim; its exact effect there is unclear.",
     "b11Fallout": "VATS — events disabled while V.A.T.S. is restricted.",
     "unknown": "Unknown flag bit. Preserved as-is."
+  },
+  "diff": {
+    "changed": "Changed from vanilla",
+    "added": "Not in vanilla",
+    "changedOnly": "Changed only",
+    "revert": "Revert to vanilla",
+    "vanilla": "Vanilla: {{value}}",
+    "removed": "Vanilla events missing here: {{names}}",
+    "noBase": "No vanilla baseline for this game"
+  },
+  "issues": {
+    "title": "Problems",
+    "none": "No problems found.",
+    "summary": "{{errors}} errors · {{warnings}} warnings",
+    "goto": "Go to",
+    "unbind": "Unbind",
+    "aliasMissing": "Alias target “{{alias}}” does not exist",
+    "aliasContext": "Alias points to missing context {{context}}",
+    "duplicateName": "Duplicate event name “{{name}}” in this context",
+    "emptyName": "Event without a name",
+    "unknownCode": "Unknown input code {{code}}",
+    "conflict": "Same input as {{names}}"
+  },
+  "export": {
+    "title": "Export {{file}}",
+    "installTo": "Install to {{path}}",
+    "against": "Compared with the {{what}}",
+    "openedFile": "opened file",
+    "vanilla": "vanilla defaults",
+    "noChanges": "No changes.",
+    "lines": "+{{added}} / −{{removed}} lines",
+    "hasErrors": "There are errors. The game may ignore or misread these events.",
+    "download": "Download",
+    "cancel": "Cancel"
+  },
+  "tools": {
+    "swapWith": "Swap with…",
+    "swapInput": "Swap {{input}} with…",
+    "swapped": "Swapped {{a}} ⇄ {{b}}",
+    "usedIn": "Used in other contexts",
+    "unusedElsewhere": "Not used in other contexts",
+    "papyrus": "Papyrus keycode: {{code}}",
+    "papyrusLine": "Papyrus (SKSE / F4SE) keycodes"
+  },
+  "settings": {
+    "title": "Settings",
+    "padStyle": "Button labels",
+    "pad_xbox": "Xbox",
+    "pad_playstation": "PlayStation",
+    "pad_switch": "Switch",
+    "kbLayout": "Keyboard layout",
+    "kb_us": "US",
+    "kb_jis": "JIS"
+  },
+  "share": {
+    "button": "Share",
+    "title": "Share & presets",
+    "changes": "{{count}} changed events",
+    "explain": "Only the differences from vanilla are shared, so they can be applied to other versions or on top of other files.",
+    "copyLink": "Copy share link",
+    "copied": "Link with {{count}} changes copied to clipboard",
+    "downloadPatch": "Download patch",
+    "applyFile": "Apply patch file…",
+    "presets": "Presets (saved in this browser)",
+    "presetName": "Preset name",
+    "savePreset": "Save current changes",
+    "noPresets": "No presets yet.",
+    "apply": "Apply",
+    "applied": "Applied {{applied}} changes",
+    "appliedMissing": "Applied {{applied}} changes; {{missing}} not found ({{names}})",
+    "noBase": "No vanilla file for {{game}} to apply the patch to",
+    "badLink": "The share link is broken or outdated"
+  },
+  "log": {
+    "button": "Input test",
+    "title": "Input test",
+    "hint": "Press buttons or keys: each press is listed with the events it triggers in the current context.",
+    "clear": "Clear",
+    "none": "(no event)"
+  },
+  "sheet": {
+    "button": "Cheat sheet",
+    "title": "Cheat sheet",
+    "event": "Event",
+    "current": "This context",
+    "all": "All contexts",
+    "hideEmpty": "Hide unbound",
+    "print": "Print",
+    "png": "Download PNG"
+  },
+  "dnd": {
+    "assigned": "Assigned {{input}} to {{name}}",
+    "hint": "Drag an event onto a button or key to assign it (Shift: add as alternative)"
   }
 }

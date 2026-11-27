@@ -6,11 +6,14 @@ import type { UsageEntry } from '../../core/analysis'
 import { CONTROLLER_BUTTONS } from '../../core/controllerLayout'
 import { PAD_BY_CODE, PAD_BY_ID } from '../../core/gamepad'
 import { inputHighlight } from '../../core/highlight'
+import { styledButtons } from '../../core/padStyles'
+import { useSettings } from '../../store/settings'
 import { useDarkMode } from '../../hooks/useDarkMode'
 import { useLinkLines, useLinkRefs, type LinkRefs } from '../../hooks/useLinkLines'
 import { useEditor } from '../../store/editor'
 import { useLive } from '../../store/live'
 import { useConflicts, useProfile, useSelectedCombos, useUsage } from '../../store/selectors'
+import { InputTools } from '../shared/InputTools'
 import { ButtonCard } from './ButtonCard'
 import { GamepadModel } from './GamepadModel'
 import { useT } from '../../i18n'
@@ -52,6 +55,7 @@ export function ControllerStage() {
   useLinkLines(stage, refs, SIDES)
 
   const dark = useDarkMode()
+  const buttons = styledButtons(useSettings((s) => s.padStyle))
   const profile = useProfile()
   const t = useT()
   const usage = useUsage('gamepad')
@@ -101,7 +105,7 @@ export function ControllerStage() {
 
   const column = (side: 'left' | 'right') =>
     CONTROLLER_BUTTONS.filter((b) => b.side === side).map((b) => {
-      const def = PAD_BY_ID.get(b.id)!
+      const def = buttons.get(b.id)!
       return (
         <ButtonCard
           key={b.id}
@@ -114,6 +118,7 @@ export function ControllerStage() {
           lit={!!highlight && lit.has(b.id)}
           dim={!!highlight && !lit.has(b.id)}
           isRelated={isRelated}
+          glyphOf={(code) => buttons.get(PAD_BY_CODE.get(code)?.id ?? '')?.glyph}
           selectedIndex={selected?.context === context ? selected.index : null}
           profile={profile}
           cardRef={(el) => {
@@ -151,6 +156,7 @@ export function ControllerStage() {
           dark={dark}
           onSelect={toggleFocus}
           registerAnchor={registerAnchor}
+          buttons={buttons}
         />
         <ContactShadows position={[0, -2.4, 0]} opacity={dark ? 0.6 : 0.35} blur={2.6} scale={12} far={4} />
         <OrbitControls
@@ -191,6 +197,15 @@ export function ControllerStage() {
 
       <div className="col left">{column('left')}</div>
       <div className="col right">{column('right')}</div>
+      {focusCode !== null && (
+        <div className="focus-bar glass">
+          <InputTools
+            device="gamepad"
+            code={focusCode}
+            onSwapped={(other) => setFocusInput(PAD_BY_CODE.get(other)?.id ?? null)}
+          />
+        </div>
+      )}
       <div className="stage-hint">{t('stage.hint')}</div>
     </div>
   )

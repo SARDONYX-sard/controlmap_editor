@@ -5,6 +5,7 @@ import { printControlMap } from '../core/print'
 import type { GameId } from '../core/types'
 import { useEditor } from '../store/editor'
 import { translate } from '../i18n'
+import { applyPatchToEditor, tryParsePatch } from './usePatchIO'
 
 function parseFor(text: string, fileName: string, game: GameId) {
   return parseControlMap(text, fileName, contextFallbackName(GAMES[game]))
@@ -12,12 +13,14 @@ function parseFor(text: string, fileName: string, game: GameId) {
 
 export function useFileIO() {
   const openText = useCallback((text: string, fileName: string) => {
+    const patch = tryParsePatch(text)
+    if (patch) return void applyPatchToEditor(patch)
     const { game, load, notify } = useEditor.getState()
     const guess = detectGame(text, fileName) ?? game
     const detected = guess === 'se' && game === 'le' ? 'le' : guess
     const doc = parseFor(text, fileName, detected)
     if (!doc.contexts.length) return notify(translate('toast.noBindings', { file: fileName }), 'error')
-    load(doc, detected)
+    load(doc, detected, text)
     notify(translate('toast.opened', { file: fileName, game: GAMES[detected].short }))
   }, [])
 
@@ -31,7 +34,7 @@ export function useFileIO() {
   const pickFile = useCallback(() => {
     const input = document.createElement('input')
     input.type = 'file'
-    input.accept = '.txt,text/plain'
+    input.accept = '.txt,.json,text/plain,application/json'
     input.onchange = () => openFile(input.files?.[0])
     input.click()
   }, [openFile])
@@ -45,7 +48,8 @@ export function useFileIO() {
     try {
       const res = await fetch(`${import.meta.env.BASE_URL}defaults/${profile.defaultFile}`)
       if (!res.ok) throw new Error(`${res.status}`)
-      load(parseFor(await res.text(), profile.exportName, game), game)
+      const text = await res.text()
+      load(parseFor(text, profile.exportName, game), game, text)
       notify(translate('toast.loadedDefaults', { game: profile.label }))
     } catch (e) {
       notify(translate('toast.loadFailed', { error: String(e) }), 'error')

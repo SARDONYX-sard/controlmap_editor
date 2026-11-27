@@ -85,3 +85,35 @@
 .action.selected .rec-mini {
   color: #fff;
 }
+
+.changed-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.changed-toggle input {
+  margin: 0;
+  accent-color: var(--warn);
+}
+.removed-note {
+  margin: 0 12px 6px;
+  font-size: 11px;
+  color: var(--danger);
+}
+.diff-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--warn);
+}
+.diff-dot.added {
+  background: var(--accent);
+}
+.action.selected .diff-dot {
+  box-shadow: 0 0 0 1.5px #fff;
+}
