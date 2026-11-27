@@ -1,0 +1,170 @@
+/* Wallpaper: soft macOS-like colour blobs. */
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background:
+    radial-gradient(40vw 40vw at 12% 18%, var(--wall-1), transparent 60%),
+    radial-gradient(45vw 45vw at 88% 12%, var(--wall-2), transparent 60%),
+    radial-gradient(40vw 40vw at 80% 92%, var(--wall-3), transparent 60%),
+    radial-gradient(38vw 38vw at 10% 90%, var(--wall-4), transparent 60%),
+    var(--wall-base);
+}
+
+.glass,
+.glass-strong {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(40px) saturate(190%);
+  -webkit-backdrop-filter: blur(40px) saturate(190%);
+}
+
+.window {
+  width: 100%;
+  height: 100%;
+  max-width: 1680px;
+  border-radius: var(--radius-window);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel {
+  background: var(--fill);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 12px 6px;
+}
+
+.panel-title {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 10px 6px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--fill-2);
+  color: var(--text-2);
+}
+.search.compact {
+  margin: 0 10px 6px;
+}
+.search input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+}
+
+.pill {
+  border: 1px solid var(--line);
+  background: var(--control);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.pill.small {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.pill:hover {
+  border-color: var(--line-strong);
+}
+.pill.bound {
+  border-color: var(--accent);
+}
+.pill.selected {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+.pill.conflict {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.pill .mods {
+  opacity: 0.7;
+  font-size: 0.92em;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px 3px 8px;
+  border-radius: 6px;
+  background: var(--control);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-family: var(--mono);
+}
+.chip.alias {
+  font-style: italic;
+  border-style: dashed;
+}
+.chip.held {
+  background: var(--accent);
+  color: #fff;
+}
+.chip .plus {
+  color: var(--text-3);
+  margin-right: 2px;
+}
+
+.keychip {
+  font-family: var(--mono);
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--control);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 1px 0 var(--line-strong);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  animation: toast-in 0.25s ease-out;
+  z-index: 50;
+  max-width: 80vw;
+}
+.toast.error {
+  color: var(--danger);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}

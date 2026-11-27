@@ -1,0 +1,99 @@
+{
+  "app": {
+    "title": "ControlMap Editor",
+    "viewGamepad": "Gamepad",
+    "viewKbm": "Keyboard & Mouse"
+  },
+  "titlebar": {
+    "undo": "Undo (Ctrl+Z)",
+    "redo": "Redo (Ctrl+Shift+Z)",
+    "defaults": "Defaults",
+    "defaultsTitle": "Load the bundled vanilla file for the selected game",
+    "open": "Open",
+    "openTitle": "Open a control map (Ctrl+O) — or drop a file anywhere",
+    "export": "Export",
+    "exportTitle": "Save as {{file}} (Ctrl+S)",
+    "language": "Language",
+    "languageAuto": "Auto"
+  },
+  "welcome": {
+    "lead": "Visual editor for Skyrim controlmap.txt and F4SE CustomControlMap.txt. Drop a file anywhere, or start from vanilla defaults.",
+    "noDefaults": "Open your own file",
+    "open": "Open control map…"
+  },
+  "sidebar": {
+    "filter": "Filter contexts / events",
+    "section": "Input Contexts",
+    "conflicts": "{{count}} conflicting events"
+  },
+  "actions": {
+    "events": "{{count}} events",
+    "filter": "Filter events",
+    "sameInput": "Same input as: {{names}}",
+    "record": "Record (replace)"
+  },
+  "inspector": {
+    "empty": "Select an event to edit its bindings.",
+    "flags": "Event flags",
+    "flagsNone": "(none)",
+    "bit": "Bit {{bit}}",
+    "raw": "Line as it will be written"
+  },
+  "value": {
+    "keyboard": "Keyboard",
+    "mouse": "Mouse",
+    "gamepad": "Gamepad",
+    "sharesInput": "shares input with {{names}}",
+    "remappable": "Remappable",
+    "unbound": "Unbound (0xff)",
+    "or": "or",
+    "remove": "Remove",
+    "record": "Record",
+    "alt": "Alt",
+    "altTitle": "Record an additional alternative",
+    "add": "Add…",
+    "addTitle": "Add an input",
+    "inputs": "Inputs",
+    "aliasGroup": "Alias of context 0 (!0,…)",
+    "chord": "chord",
+    "chordTitle": "Add the next input to the last combo (a+b) instead of as an alternative",
+    "clear": "Clear"
+  },
+  "record": {
+    "title": "Recording {{name}}",
+    "replace": "replace",
+    "append": "add alternative",
+    "padReady": "Press a button or chord on “{{pad}}”. Release to confirm.",
+    "padMissing": "No gamepad detected — connect one and press any button to wake it.",
+    "keyboard": "Press a key or chord (e.g. Ctrl + K), or click / scroll inside the pad below. Release to confirm.",
+    "waiting": "Waiting for input…",
+    "mousepad": "Mouse pad — click any button or scroll here",
+    "useMove": "Use “Mouse Move”",
+    "useMoveTitle": "Bind to mouse movement",
+    "cancel": "Cancel"
+  },
+  "stage": {
+    "hint": "Drag to orbit · click a button or card to focus",
+    "more": "+{{count}} more",
+    "conflictsWith": "Conflicts with: {{names}}",
+    "viaAlias": "via alias"
+  },
+  "keyboard": {
+    "hint": "Click a key or mouse button to see what it does in this context. Pressed keys light up live.",
+    "bindings": "Bindings in this context: {{count}}",
+    "unbound": "Unbound in this context",
+    "alias": "alias"
+  },
+  "status": {
+    "noPad": "No gamepad (press a button to connect)",
+    "conflicts": "{{count}} conflicting events"
+  },
+  "toast": {
+    "noBindings": "{{file}}: no bindings found",
+    "opened": "Opened {{file}} as {{game}}",
+    "noDefaults": "No bundled defaults for {{game}}. Open your own {{file}}.",
+    "loadedDefaults": "Loaded {{game}} defaults",
+    "loadFailed": "Failed to load defaults ({{error}})",
+    "saved": "Saved {{file}} → {{path}}"
+  }
+}

@@ -1,0 +1,40 @@
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 14px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  flex: none;
+  min-width: 0;
+}
+.statusbar .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+  flex: none;
+}
+.statusbar .dot.on {
+  background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+}
+.statusbar .sep {
+  width: 1px;
+  height: 12px;
+  background: var(--line-strong);
+}
+.statusbar .grow { flex: 1; }
+.warn-text { color: var(--warn); font-weight: 500; }
+.live-pill {
+  background: var(--accent);
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-weight: 500;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,105 @@
+.rec-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: rec-fade 0.2s ease-out;
+}
+@keyframes rec-fade {
+  from {
+    opacity: 0;
+  }
+}
+.rec-sheet {
+  width: min(480px, calc(100vw - 32px));
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  animation: rec-pop 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes rec-pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
+.rec-pulse {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--danger);
+  box-shadow: 0 0 0 0 var(--danger);
+  animation: rec-pulse 1.4s infinite;
+}
+@keyframes rec-pulse {
+  70% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.rec-title {
+  font-size: 15px;
+}
+.rec-help {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.rec-capture {
+  min-height: 44px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--fill-2);
+}
+.rec-capture .chip {
+  font-size: 14px;
+  padding: 5px 10px;
+}
+.rec-mousepad {
+  width: 100%;
+  height: 110px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: 12px;
+  user-select: none;
+  cursor: crosshair;
+}
+.rec-mousepad:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.rec-move {
+  border: 1px solid var(--line);
+  background: var(--control);
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.rec-foot {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}

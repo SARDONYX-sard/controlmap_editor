@@ -1,0 +1,99 @@
+{
+  "app": {
+    "title": "ControlMap Editor",
+    "viewGamepad": "ゲームパッド",
+    "viewKbm": "キーボード & マウス"
+  },
+  "titlebar": {
+    "undo": "元に戻す (Ctrl+Z)",
+    "redo": "やり直す (Ctrl+Shift+Z)",
+    "defaults": "デフォルト",
+    "defaultsTitle": "選択中のゲームのバニラ設定を読み込む",
+    "open": "開く",
+    "openTitle": "コントロールマップを開く (Ctrl+O) — ファイルをドロップしても可",
+    "export": "書き出し",
+    "exportTitle": "{{file}} として保存 (Ctrl+S)",
+    "language": "言語",
+    "languageAuto": "自動"
+  },
+  "welcome": {
+    "lead": "Skyrim の controlmap.txt と F4SE の CustomControlMap.txt のビジュアルエディタ。ファイルをドロップするか、バニラ設定から始めてください。",
+    "noDefaults": "自分のファイルを開いてください",
+    "open": "コントロールマップを開く…"
+  },
+  "sidebar": {
+    "filter": "コンテキスト / イベントを絞り込み",
+    "section": "入力コンテキスト",
+    "conflicts": "競合しているイベント: {{count}}"
+  },
+  "actions": {
+    "events": "{{count}} イベント",
+    "filter": "イベントを絞り込み",
+    "sameInput": "同じ入力: {{names}}",
+    "record": "記録 (置き換え)"
+  },
+  "inspector": {
+    "empty": "イベントを選択するとバインドを編集できます。",
+    "flags": "イベントフラグ",
+    "flagsNone": "(なし)",
+    "bit": "ビット {{bit}}",
+    "raw": "書き出される行"
+  },
+  "value": {
+    "keyboard": "キーボード",
+    "mouse": "マウス",
+    "gamepad": "ゲームパッド",
+    "sharesInput": "{{names}} と入力が重複",
+    "remappable": "リマップ可",
+    "unbound": "未割り当て (0xff)",
+    "or": "または",
+    "remove": "削除",
+    "record": "記録",
+    "alt": "追加",
+    "altTitle": "別の割り当てを追加で記録",
+    "add": "追加…",
+    "addTitle": "入力を追加",
+    "inputs": "入力",
+    "aliasGroup": "コンテキスト 0 のエイリアス (!0,…)",
+    "chord": "同時押し",
+    "chordTitle": "次の入力を別の割り当てではなく、最後の組み合わせ (a+b) に追加",
+    "clear": "クリア"
+  },
+  "record": {
+    "title": "{{name}} を記録中",
+    "replace": "置き換え",
+    "append": "割り当てを追加",
+    "padReady": "“{{pad}}” のボタンまたは同時押しを入力し、離すと確定します。",
+    "padMissing": "ゲームパッドが見つかりません。接続して任意のボタンを押してください。",
+    "keyboard": "キーまたは同時押し (例: Ctrl + K) を入力するか、下のパッド内でクリック / スクロールしてください。離すと確定します。",
+    "waiting": "入力待ち…",
+    "mousepad": "マウスパッド — ここでボタンをクリックまたはスクロール",
+    "useMove": "“マウス移動” を使う",
+    "useMoveTitle": "マウスの移動に割り当てる",
+    "cancel": "キャンセル"
+  },
+  "stage": {
+    "hint": "ドラッグで回転 · ボタンかカードをクリックで強調",
+    "more": "ほか {{count}} 件",
+    "conflictsWith": "競合: {{names}}",
+    "viaAlias": "エイリアス経由"
+  },
+  "keyboard": {
+    "hint": "キーやマウスボタンをクリックすると、このコンテキストでの役割を表示します。押したキーはリアルタイムで光ります。",
+    "bindings": "このコンテキストでの割り当て: {{count}}",
+    "unbound": "このコンテキストでは未割り当て",
+    "alias": "エイリアス"
+  },
+  "status": {
+    "noPad": "ゲームパッドなし (ボタンを押すと接続)",
+    "conflicts": "競合しているイベント: {{count}}"
+  },
+  "toast": {
+    "noBindings": "{{file}}: バインドが見つかりません",
+    "opened": "{{file}} を {{game}} として開きました",
+    "noDefaults": "{{game}} のデフォルトは同梱されていません。{{file}} を開いてください。",
+    "loadedDefaults": "{{game}} のデフォルトを読み込みました",
+    "loadFailed": "デフォルトの読み込みに失敗しました ({{error}})",
+    "saved": "{{file}} を保存しました → {{path}}"
+  }
+}

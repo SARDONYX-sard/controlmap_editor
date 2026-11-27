@@ -1,0 +1,81 @@
+import type { UsageEntry } from '../../core/analysis'
+import { codeLabel, type GameProfile } from '../../core/games'
+import type { PadButtonDef } from '../../core/gamepad'
+import { useT } from '../../i18n'
+import './ButtonCard.css'
+
+interface Props {
+  def: PadButtonDef
+  side: 'left' | 'right'
+  entries: UsageEntry[]
+  conflicts: Map<number, string[]>
+  pressed: boolean
+  focused: boolean
+  selectedIndex: number | null
+  profile: GameProfile
+  cardRef(el: HTMLElement | null): void
+  onFocus(): void
+  onSelectBinding(index: number): void
+}
+
+const MAX = 4
+
+export function ButtonCard(p: Props) {
+  const t = useT()
+  const shown = p.focused ? p.entries : p.entries.slice(0, MAX)
+  const hidden = p.entries.length - shown.length
+  const cls = [
+    'bcard',
+    'glass',
+    p.side,
+    p.entries.length ? 'bound' : 'unbound',
+    p.pressed && 'pressed',
+    p.focused && 'focused',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  return (
+    <div ref={p.cardRef} className={cls} onClick={p.onFocus}>
+      <div className="bcard-head">
+        <span className="glyph" style={p.def.color ? { background: p.def.color, color: '#fff' } : undefined}>
+          {p.def.glyph}
+        </span>
+        <span className="bcard-label">{p.def.label}</span>
+        <span className="bcard-count">{p.entries.length || ''}</span>
+      </div>
+      {shown.length > 0 && (
+        <ul className="bcard-list">
+          {shown.map((e, i) => {
+            const mods = e.combo.filter((c) => c !== p.def.code)
+            const conflict = p.conflicts.has(e.index)
+            return (
+              <li
+                key={`${e.index}-${i}`}
+                className={[
+                  'bcard-item',
+                  conflict && 'conflict',
+                  e.alias && 'alias',
+                  p.selectedIndex === e.index && 'selected',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                title={conflict ? t('stage.conflictsWith', { names: p.conflicts.get(e.index)!.join(', ') }) : e.alias ? t('stage.viaAlias') : undefined}
+                onClick={(ev) => {
+                  ev.stopPropagation()
+                  p.onSelectBinding(e.index)
+                }}
+              >
+                <span className="name">{e.name}</span>
+                {mods.length > 0 && (
+                  <span className="mods">+{mods.map((m) => codeLabel(p.profile, 'gamepad', m)).join('+')}</span>
+                )}
+              </li>
+            )
+          })}
+          {hidden > 0 && <li className="bcard-more">{t('stage.more', { count: hidden })}</li>}
+        </ul>
+      )}
+    </div>
+  )
+}

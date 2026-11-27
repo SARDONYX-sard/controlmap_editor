@@ -1,0 +1,136 @@
+.inspector {
+  overflow: hidden;
+}
+.inspector.empty {
+  display: grid;
+  place-items: center;
+}
+.inspector-body {
+  overflow: auto;
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vedit,
+.flags {
+  border-radius: 9px;
+  padding: 9px 10px;
+  background: var(--control);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vedit-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vedit-title {
+  font-weight: 600;
+  font-size: 12px;
+  margin-right: auto;
+}
+.vedit-conflict {
+  color: var(--danger);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.vedit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 26px;
+}
+.combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.or {
+  font-size: 10.5px;
+  color: var(--text-3);
+  margin-right: 2px;
+}
+.chip-x {
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+  border-radius: 4px;
+}
+.chip-x:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.vedit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.add-select {
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--control);
+  font-size: 12px;
+  padding: 0 6px;
+  max-width: 120px;
+}
+.add-select option,
+.add-select optgroup {
+  background: Canvas;
+  color: CanvasText;
+}
+.chord-toggle {
+  font-size: 11.5px;
+  color: var(--text-2);
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.flag-hex {
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+.flag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+.flag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-2);
+}
+.flag.on {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.flag input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+.raw {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--fill-2);
+  font-size: 11px;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 4;
+  color: var(--text-2);
+}

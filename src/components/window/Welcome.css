@@ -1,0 +1,60 @@
+.welcome {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: auto;
+}
+.welcome-card {
+  max-width: 720px;
+  width: 100%;
+  padding: 36px;
+  border-radius: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.welcome-card h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+.welcome-card p { margin: 0; max-width: 520px; line-height: 1.55; }
+.welcome-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #5ac8fa, #5e5ce6);
+  box-shadow: 0 10px 30px -8px rgba(94, 92, 230, 0.6);
+}
+.welcome-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 8px 0;
+}
+.game-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--control);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.game-tile:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); }
+.game-tile:disabled { cursor: default; opacity: 0.65; }
+.game-short { font-size: 20px; font-weight: 700; }
+.game-label { font-size: 12px; font-weight: 500; }
+.game-path { font-size: 10.5px; color: var(--text-3); font-family: var(--mono); word-break: break-all; }
+.game-note { font-size: 11px; color: var(--warn); }
