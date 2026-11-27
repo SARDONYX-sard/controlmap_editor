@@ -1,6 +1,12 @@
 import { codeLabel, type GameProfile } from './games'
 import type { Atom, BindingValue, Combo, ControlMapDoc, Device } from './types'
 
+/**
+ * Codes some files use to mean "unbound" besides 0xff: gamepad `0` and `0xffff` (Fallout 4).
+ * They are kept verbatim for export but ignored by usage / conflict analysis.
+ */
+export const isUnboundCode = (device: Device, code: number) => device === 'gamepad' && (code === 0 || code === 0xffff)
+
 export const atomKey = (a: Atom) => (a.kind === 'code' ? `c${a.code}` : `a${a.context ?? 0}:${a.name}`)
 /** Order-insensitive key: `a+b` and `b+a` are the same chord. */
 export const comboKey = (c: Combo) => c.map(atomKey).sort().join('+')
@@ -46,7 +52,7 @@ export function resolveValue(
     let partials: { codes: number[]; alias: boolean }[] = [{ codes: [], alias: false }]
     for (const atom of combo) {
       let alts: { codes: number[]; alias: boolean }[]
-      if (atom.kind === 'code') alts = [{ codes: [atom.code], alias: false }]
+      if (atom.kind === 'code') alts = isUnboundCode(device, atom.code) ? [] : [{ codes: [atom.code], alias: false }]
       else {
         const target = doc.contexts[atom.context ?? 0]?.bindings.find((b) => b.name === atom.name)
         alts = target ? resolveValue(doc, target.values[device], device, depth + 1).map((r) => ({ ...r, alias: true })) : []

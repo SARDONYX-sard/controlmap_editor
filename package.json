@@ -2,6 +2,11 @@
   "name": "controlmap-editor",
   "private": true,
   "version": "0.1.0",
+  "description": "Visual controlmap.txt editor for Skyrim LE / SE / AE and Fallout 4 (F4SE)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,6 +18,7 @@
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "delaunator": "^5.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",

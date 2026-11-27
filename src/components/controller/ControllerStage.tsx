@@ -1,9 +1,9 @@
-import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
+import { OrbitControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import type { UsageEntry } from '../../core/analysis'
-import { CONTROLLER_BUTTONS } from '../../core/controllerLayout'
+import { controllerButtons } from '../../core/controllerLayout'
 import { PAD_BY_CODE, PAD_BY_ID } from '../../core/gamepad'
 import { inputHighlight } from '../../core/highlight'
 import { styledButtons } from '../../core/padStyles'
@@ -16,10 +16,10 @@ import { useConflicts, useProfile, useSelectedCombos, useUsage } from '../../sto
 import { InputTools } from '../shared/InputTools'
 import { ButtonCard } from './ButtonCard'
 import { GamepadModel } from './GamepadModel'
+import { StudioLights } from './StudioLights'
 import { useT } from '../../i18n'
 import './ControllerStage.css'
 
-const SIDES = Object.fromEntries(CONTROLLER_BUTTONS.map((b) => [b.id, b.side])) as Record<string, 'left' | 'right'>
 
 /** Projects every anchor object to stage pixels each frame. */
 function Projector({ objs, refs }: { objs: Record<string, THREE.Object3D>; refs: LinkRefs }) {
@@ -33,18 +33,25 @@ function Projector({ objs, refs }: { objs: Record<string, THREE.Object3D>; refs:
   return null
 }
 
-/** Keeps the controller at a comfortable fraction of the stage. */
+/**
+ * Keeps the controller at a comfortable fraction of the stage on resize and
+ * bounds wheel zoom around that distance.
+ */
 function CameraFit() {
-  const { camera, size } = useThree()
+  const { camera, size, controls } = useThree()
   useEffect(() => {
     const cam = camera as THREE.PerspectiveCamera
     const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))
     const aspect = size.width / Math.max(1, size.height)
-    const byWidth = 6.4 / (0.42 * 2 * t * aspect)
-    const byHeight = 4.6 / (0.72 * 2 * t)
-    cam.position.setLength(Math.max(byWidth, byHeight))
+    const fit = Math.max(5.4 / (0.5 * 2 * t * aspect), 4.6 / (0.8 * 2 * t))
+    cam.position.setLength(fit)
     cam.updateProjectionMatrix()
-  }, [camera, size])
+    const orbit = controls as unknown as { minDistance: number; maxDistance: number } | null
+    if (orbit) {
+      orbit.minDistance = fit * 0.4
+      orbit.maxDistance = fit * 1.6
+    }
+  }, [camera, size, controls])
   return null
 }
 
@@ -52,10 +59,13 @@ export function ControllerStage() {
   const stage = useRef<HTMLDivElement>(null)
   const refs = useLinkRefs()
   const objs = useRef<Record<string, THREE.Object3D>>({}).current
-  useLinkLines(stage, refs, SIDES)
 
   const dark = useDarkMode()
-  const buttons = styledButtons(useSettings((s) => s.padStyle))
+  const padStyle = useSettings((s) => s.padStyle)
+  const buttons = styledButtons(padStyle)
+  const layout = controllerButtons(padStyle)
+  const sides = useMemo(() => Object.fromEntries(layout.map((b) => [b.id, b.side])) as Record<string, 'left' | 'right'>, [layout])
+  useLinkLines(stage, refs, sides)
   const profile = useProfile()
   const t = useT()
   const usage = useUsage('gamepad')
@@ -67,7 +77,7 @@ export function ControllerStage() {
   const { setFocusInput, select } = useEditor.getState()
 
   const bound = useMemo(
-    () => new Set(CONTROLLER_BUTTONS.filter((b) => usage.get(PAD_BY_ID.get(b.id)!.code)?.length).map((b) => b.id)),
+    () => new Set(layout.filter((b) => usage.get(PAD_BY_ID.get(b.id)!.code)?.length).map((b) => b.id)),
     [usage],
   )
   const registerAnchor = useCallback(
@@ -104,7 +114,10 @@ export function ControllerStage() {
   const toggleFocus = (id: string) => setFocusInput(id && focus !== id ? id : null)
 
   const column = (side: 'left' | 'right') =>
-    CONTROLLER_BUTTONS.filter((b) => b.side === side).map((b) => {
+    layout
+      .filter((b) => b.side === side)
+      // Top-to-bottom by anchor height so link lines cross as little as possible.
+      .toSorted((p, q) => q.pos[1] - p.pos[1]).map((b) => {
       const def = buttons.get(b.id)!
       return (
         <ButtonCard
@@ -141,14 +154,7 @@ export function ControllerStage() {
         onPointerMissed={() => setFocusInput(null)}
       >
         <CameraFit />
-        <ambientLight intensity={dark ? 0.35 : 0.6} />
-        <directionalLight position={[3, 5, 6]} intensity={1.6} castShadow />
-        <directionalLight position={[-4, 2, -3]} intensity={0.5} color="#9ecbff" />
-        <Environment resolution={128}>
-          <Lightformer intensity={2} position={[0, 4, 4]} scale={[8, 2, 1]} />
-          <Lightformer intensity={1} position={[-5, 0, 2]} scale={[2, 6, 1]} color="#b9d7ff" />
-          <Lightformer intensity={1} position={[5, 0, 2]} scale={[2, 6, 1]} color="#ffd9f0" />
-        </Environment>
+        <StudioLights dark={dark} />
         <GamepadModel
           pressed={pressed}
           lit={lit}
@@ -157,11 +163,13 @@ export function ControllerStage() {
           onSelect={toggleFocus}
           registerAnchor={registerAnchor}
           buttons={buttons}
+          style={padStyle}
         />
-        <ContactShadows position={[0, -2.4, 0]} opacity={dark ? 0.6 : 0.35} blur={2.6} scale={12} far={4} />
         <OrbitControls
+          makeDefault
           enablePan={false}
-          enableZoom={false}
+          enableZoom
+          zoomSpeed={0.6}
           enableDamping
           minPolarAngle={Math.PI * 0.25}
           maxPolarAngle={Math.PI * 0.62}
@@ -172,7 +180,7 @@ export function ControllerStage() {
       </Canvas>
 
       <svg className="links" aria-hidden>
-        {CONTROLLER_BUTTONS.map((b) => {
+        {layout.map((b) => {
           const code = PAD_BY_ID.get(b.id)!.code
           const cls = [
             'link',

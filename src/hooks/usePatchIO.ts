@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from 'react'
-import { GAMES } from '../core/games'
+import { GAME_IDS, GAMES } from '../core/games'
+import type { GameId } from '../core/types'
 import { applyPatch, createPatch, isPatch, type Patch } from '../core/patch'
 import { decodeShare, encodeShare, SHARE_PREFIX } from '../core/share'
 import { translate } from '../i18n'
@@ -82,4 +83,24 @@ export function tryParsePatch(text: string): Patch | null {
   } catch {
     return null
   }
+}
+
+/** Same-family games a document can be migrated to (e.g. SE -> AE, FO4 -> FO4 NG). */
+export const migrationTargets = (game: GameId): GameId[] =>
+  GAME_IDS.filter((g) => g !== game && GAMES[g].family === GAMES[game].family && !!GAMES[g].defaultFile)
+
+/**
+ * Carries the current changes (diff from vanilla) over to another version's vanilla file.
+ * Cross-family migration is not offered: event names and key codes differ.
+ */
+export async function migrateTo(target: GameId) {
+  const s = useEditor.getState()
+  if (!s.doc || !s.base) return
+  if (s.workspaces[target] && !window.confirm(translate('share.migrateOverwrite', { game: GAMES[target].short }))) return
+  const patch = createPatch(s.doc, s.base, s.game)
+  const targetBase = await fetchBaseline(target)
+  if (!targetBase) return s.notify(translate('share.noBase', { game: GAMES[target].short }), 'error')
+  const r = applyPatch(targetBase, patch)
+  s.load({ ...r.doc, fileName: GAMES[target].exportName }, target)
+  report(r.applied, r.missing)
 }

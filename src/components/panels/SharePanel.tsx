@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { GAMES } from '../../core/games'
 import { useT } from '../../i18n'
-import { applyPatchToEditor, currentPatch, usePatchIO } from '../../hooks/usePatchIO'
+import { applyPatchToEditor, currentPatch, migrateTo, migrationTargets, usePatchIO } from '../../hooks/usePatchIO'
 import { useEditor } from '../../store/editor'
 import { usePresets } from '../../store/presets'
 import { Button, Icon } from '../ui/controls'
@@ -12,6 +12,7 @@ export function SharePanel({ onOpenFile }: { onOpenFile(): void }) {
   const t = useT()
   const doc = useEditor((s) => s.doc)
   const base = useEditor((s) => s.base)
+  const game = useEditor((s) => s.game)
   const { setPanel } = useEditor.getState()
   const { copyLink, downloadPatch } = usePatchIO()
   const presets = usePresets((s) => s.presets)
@@ -37,6 +38,20 @@ export function SharePanel({ onOpenFile }: { onOpenFile(): void }) {
           <Button onClick={onOpenFile}>{t('share.applyFile')}</Button>
         </div>
       </section>
+
+      {migrationTargets(game).length > 0 && (
+        <section className="share-sec">
+          <h3>{t('share.migrate')}</h3>
+          <p className="muted">{t('share.migrateExplain')}</p>
+          <div className="share-actions">
+            {migrationTargets(game).map((g) => (
+              <Button key={g} disabled={!base} onClick={() => migrateTo(g).then(close)}>
+                {GAMES[game].short} → {GAMES[g].short}
+              </Button>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="share-sec">
         <h3>{t('share.presets')}</h3>

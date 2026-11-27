@@ -1,0 +1,25 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "ignorePaths": ["node_modules", "dist", "public/defaults", "package-lock.json", "src/i18n/locales/ja-JP.json"],
+  "words": [
+    "Bethesda",
+    "bsa",
+    "Commonlib",
+    "CommonLibF4",
+    "CommonLibSSE",
+    "controlmap",
+    "dpad",
+    "DualShock",
+    "Fallout",
+    "Gamepad",
+    "Lightformer",
+    "Papyrus",
+    "SKSE",
+    "Skyrim",
+    "Unbound",
+    "Vertibird",
+    "xinput",
+    "zustand"
+  ]
+}

@@ -1,4 +1,5 @@
 import { findConflicts } from './analysis'
+import { isUnboundCode } from './value'
 import type { GameProfile } from './games'
 import { DEVICES, type ControlMapDoc, type Device } from './types'
 
@@ -43,7 +44,7 @@ export function validateDoc(doc: ControlMapDoc, profile: GameProfile): Issue[] {
               const target = doc.contexts[atom.context ?? 0]
               if (!target) push('aliasContext', ci, bi, { alias: atom.name, context: atom.context ?? 0 }, device)
               else if (!target.bindings.some((t) => t.name === atom.name)) push('aliasMissing', ci, bi, { alias: atom.name }, device)
-            } else if (!profile.codes[device].has(atom.code)) {
+            } else if (!profile.codes[device].has(atom.code) && !isUnboundCode(device, atom.code)) {
               push('unknownCode', ci, bi, { code: `0x${atom.code.toString(16)}` }, device)
             }
           }

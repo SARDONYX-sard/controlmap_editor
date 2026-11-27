@@ -18,9 +18,18 @@ const se = load('skyrim-se.txt')
 const idx = (name: string, context = 0) => se.contexts[context].bindings.findIndex((b) => b.name === name)
 
 describe('validateDoc', () => {
-  it('vanilla files have no errors', () => {
-    for (const f of ['skyrim-le.txt', 'skyrim-se.txt', 'skyrim-ae.txt'])
-      expect(validateDoc(load(f), GAMES.se).filter((i) => i.severity === 'error')).toEqual([])
+  it('vanilla files have no errors or unknown codes', () => {
+    const files = [['skyrim-le.txt', 'se'], ['skyrim-se.txt', 'se'], ['skyrim-ae.txt', 'ae'], ['fallout4.txt', 'fo4'], ['fallout4-ng.txt', 'fo4ng']] as const
+    for (const [f, g] of files) {
+      const doc = parseControlMap(readFileSync(resolve('public/defaults', f), 'utf8'), f, contextFallbackName(GAMES[g]))
+      expect([f, validateDoc(doc, GAMES[g]).filter((i) => i.code !== 'conflict')]).toEqual([f, []])
+    }
+  })
+
+  it('does not report unbound placeholders (0xffff) as conflicts', () => {
+    const doc = parseControlMap(readFileSync(resolve('public/defaults', 'fallout4.txt'), 'utf8'), 'f', contextFallbackName(GAMES.fo4))
+    const ctx19 = validateDoc(doc, GAMES.fo4).filter((i) => i.context === 19)
+    expect(ctx19).toEqual([])
   })
 
   it('reports broken aliases and duplicate names', () => {

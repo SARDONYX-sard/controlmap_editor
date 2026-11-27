@@ -1,0 +1,29 @@
+name: Setup
+description: Install Node.js and npm dependencies with npm and node_modules caching.
+
+inputs:
+  node-version:
+    description: Node.js version to install.
+    default: '24'
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v5
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+
+    # Restoring node_modules skips `npm ci` entirely when the lockfile is unchanged.
+    - name: Cache node_modules
+      id: modules
+      uses: actions/cache@v4
+      with:
+        path: node_modules
+        key: ${{ runner.os }}-node${{ inputs.node-version }}-modules-${{ hashFiles('package-lock.json') }}
+
+    - name: Install dependencies
+      if: steps.modules.outputs.cache-hit != 'true'
+      shell: bash
+      run: npm ci

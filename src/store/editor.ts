@@ -14,6 +14,15 @@ export interface RecordSession {
   mode: RecordMode
 }
 
+/** Everything that belongs to one game's open document. */
+export interface Workspace {
+  doc: ControlMapDoc
+  original: string | null
+  past: ControlMapDoc[]
+  future: ControlMapDoc[]
+  context: number
+}
+
 interface EditorState {
   game: GameId
   doc: ControlMapDoc | null
@@ -31,7 +40,10 @@ interface EditorState {
   /** Text of the file as opened, for the export preview. */
   original: string | null
   panel: Panel
+  /** Documents of the games that are not currently shown. */
+  workspaces: Partial<Record<GameId, Workspace>>
 
+  /** Switches game; each game keeps its own document (no reinterpretation across games). */
   setGame(game: GameId): void
   load(doc: ControlMapDoc, game?: GameId, original?: string): void
   setBase(base: ControlMapDoc | null): void
@@ -58,6 +70,29 @@ const HISTORY = 100
 
 export const useEditor = create<EditorState>((set, get) => {
   /** Pushes the current doc to history and replaces it. */
+  /** Moves the shown document into `workspaces` and shows `game`'s one (or none). */
+  const switchTo = (game: GameId) => {
+    const s = get()
+    if (game === s.game) return
+    const workspaces = { ...s.workspaces }
+    if (s.doc) workspaces[s.game] = { doc: s.doc, original: s.original, past: s.past, future: s.future, context: s.context }
+    else delete workspaces[s.game]
+    const next = workspaces[game]
+    delete workspaces[game]
+    set({
+      game,
+      workspaces,
+      doc: next?.doc ?? null,
+      original: next?.original ?? null,
+      past: next?.past ?? [],
+      future: next?.future ?? [],
+      context: next?.context ?? 0,
+      selected: null,
+      focusInput: null,
+      base: null,
+    })
+  }
+
   const commit = (next: ControlMapDoc) => {
     const { doc, past } = get()
     if (!doc || next === doc) return
@@ -78,26 +113,28 @@ export const useEditor = create<EditorState>((set, get) => {
     base: null,
     original: null,
     panel: null,
+    workspaces: {},
 
-    setGame: (game) => set({ game }),
-    load: (doc, game, original) =>
-      set((s) => ({
+    setGame: switchTo,
+    load: (doc, game, original) => {
+      if (game) switchTo(game)
+      set({
         doc,
-        game: game ?? s.game,
         original: original ?? null,
         context: 0,
         selected: null,
         focusInput: null,
         past: [],
         future: [],
-      })),
+      })
+    },
     setBase: (base) => set({ base }),
     setPanel: (panel) => set({ panel }),
     apply: (fn) => {
       const doc = get().doc
       if (doc) commit(fn(doc))
     },
-    close: () => set({ doc: null, selected: null, past: [], future: [] }),
+    close: () => set({ doc: null, original: null, selected: null, past: [], future: [] }),
     setContext: (context) => set({ context, selected: null, focusInput: null }),
     select: (selected) => set(selected ? { selected, context: selected.context } : { selected }),
     setFocusInput: (focusInput) => set({ focusInput }),

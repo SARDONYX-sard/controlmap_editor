@@ -73,7 +73,7 @@
     "cancel": "Cancel"
   },
   "stage": {
-    "hint": "Drag to orbit · click a button or card to focus",
+    "hint": "Drag to orbit · scroll to zoom · click a button or card to focus",
     "more": "+{{count}} more",
     "conflictsWith": "Conflicts with: {{names}}",
     "viaAlias": "via alias"
@@ -168,7 +168,7 @@
   },
   "share": {
     "button": "Share",
-    "title": "Share & presets",
+    "title": "Share, presets & migration",
     "changes": "{{count}} changed events",
     "explain": "Only the differences from vanilla are shared, so they can be applied to other versions or on top of other files.",
     "copyLink": "Copy share link",
@@ -183,7 +183,10 @@
     "applied": "Applied {{applied}} changes",
     "appliedMissing": "Applied {{applied}} changes; {{missing}} not found ({{names}})",
     "noBase": "No vanilla file for {{game}} to apply the patch to",
-    "badLink": "The share link is broken or outdated"
+    "badLink": "The share link is broken or outdated",
+    "migrate": "Migrate to another version",
+    "migrateExplain": "Carries your changes (the difference from vanilla) over to the vanilla file of another version of the same game. Switching games with the toolbar never converts files.",
+    "migrateOverwrite": "{{game}} already has an open file. Replace it with the migrated one?"
   },
   "log": {
     "button": "Input test",

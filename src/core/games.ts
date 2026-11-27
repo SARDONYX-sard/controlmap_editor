@@ -41,6 +41,8 @@ const FO4_MOUSE: [number, string][] = [
   [0x0, 'Mouse 1 (Left)'], [0x1, 'Mouse 2 (Right)'], [0x2, 'Mouse 3 (Middle)'], [0x3, 'Mouse 4'],
   [0x4, 'Mouse 5'], [0x5, 'Mouse 6'], [0x6, 'Mouse 7'], [0x7, 'Mouse 8'],
   [0x800, 'Wheel Up'], [0x900, 'Wheel Down'], [0xa00, 'Mouse Move'],
+  // Debug Map uses the Skyrim-style code for mouse movement.
+  [0xa, 'Mouse Move (0xa)'],
 ]
 
 /** DOM MouseEvent.button -> controlmap mouse index (DOM swaps middle/right). */
@@ -90,7 +92,7 @@ function fallout4(id: GameId, label: string, short: string, defaultFile: string)
     installPath: 'Data\\F4SE\\CustomControlMap.txt',
     contextNames: FO4_CONTEXTS,
     flagNames: FLAG_NAMES,
-    codes: { keyboard: VK_TABLE, mouse: new Map(FO4_MOUSE), gamepad: padTable([[0xffff, 'Unbound (0xffff)']]) },
+    codes: { keyboard: VK_TABLE, mouse: new Map(FO4_MOUSE), gamepad: padTable([[0xffff, 'Unbound (0xffff)'], [0x0, 'Unbound (0)']]) },
     keyFromEvent: (c) => KEY_BY_CODE.get(c)?.vk ?? undefined,
     mouseFromButton: (b) => DOM_BUTTON[b],
     wheelCode: (dy) => (dy < 0 ? 0x800 : 0x900),
